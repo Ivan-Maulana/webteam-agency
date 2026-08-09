@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Hexagon Background Grid Pattern -->
+    <pattern id="hexGrid" width="36" height="62.3538" patternUnits="userSpaceOnUse">
+      <path d="M 18 0 L 36 10.3923 L 36 31.1769 L 18 41.5692 L 0 31.1769 L 0 10.3923 Z 
+               M 0 41.5692 L 18 51.9615 L 18 62.3538
+               M 36 41.5692 L 18 51.9615" 
+            fill="none" 
+            stroke="#e1e7ef" 
+            stroke-width="1" 
+            stroke-opacity="0.6"/>
+    </pattern>
+
+    <!-- Center Soft Radial Glow / Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="60%" stop-color="#f4f7fa" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ebf0f5" stop-opacity="1" />
+    </radialGradient>
+
+    <!-- Optional Dark/Navy Gradient for Modern UI -->
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="500" height="500" fill="url(#bgGlow)" rx="16" />
+
+  <!-- Background Hex Pattern Overlay -->
+  <rect width="500" height="500" fill="url(#hexGrid)" rx="16" />
+
+  <!-- Main Hexagon Logo Outline -->
+  <path d="M 250 20 
+           L 446 98 
+           L 470 346 
+           L 238 484 
+           L 20 362 
+           L 48 122 
+           Z" 
+        fill="none" 
+        stroke="#0a0a0c" 
+        stroke-width="42" 
+        stroke-linejoin="round" 
+        stroke-linecap="round" />
+</svg>
