@@ -25,6 +25,7 @@ import {
 
 const ConsultModal = lazy(() => import('./components/ConsultModal').then(m => ({ default: m.ConsultModal })));
 const LiveChatMockup = lazy(() => import('./components/LiveChatMockup').then(m => ({ default: m.LiveChatMockup })));
+import { TawkToChat } from './components/TawkToChat';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -321,8 +322,13 @@ export const App: React.FC = () => {
         {/* Modal Consultation Form */}
         <ConsultModal isOpen={isConsultModalOpen} onClose={() => setIsConsultModalOpen(false)} />
 
-        {/* Live Chat Mockup Floating Widget */}
-        <LiveChatMockup onOpenConsultModal={() => setIsConsultModalOpen(true)} />
+        {/* Tawk.to Live Chat Widget (Aktif jika VITE_TAWKTO_PROPERTY_ID diisi) */}
+        <TawkToChat />
+
+        {/* Live Chat Mockup (Sebagai fallback jika Tawk.to belum diisi) */}
+        {!import.meta.env.VITE_TAWKTO_PROPERTY_ID && (
+          <LiveChatMockup onOpenConsultModal={() => setIsConsultModalOpen(true)} />
+        )}
       </Suspense>
 
       {/* Interactive Visual Fine-Tuning Control Widget (CardSwap + Grid + Font) - Hidden for now */}
