@@ -1,0 +1,521 @@
+﻿/* ==========================================================================
+   HERO SECTION â€” Split: 1A Intro Text + 1B Bento Grid
+   ========================================================================== */
+
+/* Section 1A: Judul & Tagline â€” full viewport, teks di sebelah kiri */
+.hero-intro-section {
+    min-height: 100vh;
+    padding-top: 118px;
+    padding-bottom: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Section 1B: Bento Grid Cards â€” full viewport */
+.hero-bento-section {
+    min-height: calc(100vh - 80px);
+    padding: 60px 0 60px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    transform-origin: center top;
+    will-change: transform, opacity;
+}
+
+.hero-bento-section > .container {
+    width: 100%;
+    flex: 1;
+}
+
+.hero-header {
+    max-width: 660px;
+    margin: 0 0 36px 0;
+    text-align: left;
+}
+
+.hero-badge {
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+    text-align: left;
+}
+
+@keyframes shimmer-swipe {
+    0% {
+        left: -120%;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        left: 120%;
+        opacity: 0;
+    }
+}
+
+.highlight-free {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: inherit;
+    font-size: 1em;
+    line-height: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: initial;
+    color: inherit;
+    position: relative;
+    display: inline;
+    vertical-align: baseline;
+    filter: none;
+    transition: none;
+}
+
+.highlight-free::before {
+    display: none !important;
+}
+
+.highlight-free:hover {
+    filter: none;
+    transform: none;
+}
+
+.highlight-free::after {
+    display: none !important;
+}
+
+.hero-arrow {
+    font-size: 42px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.hero-subtitle {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+    max-width: 600px;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+/* Scroll Hint Indicator */
+.hero-scroll-hint {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    animation: bounceDown 2s ease-in-out infinite;
+}
+
+.hero-scroll-hint i {
+    font-size: 22px;
+    color: var(--accent-blue);
+}
+
+@keyframes bounceDown {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50%       { transform: translateY(8px); opacity: 1; }
+}
+
+.hero-cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Hero Bento Grid */
+.hero-bento-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Pastikan tidak ada gap kosong â€“ semua elemen default visible.
+   GSAP akan set opacity:0 via inline style sebelum menganimasikan ke 1. */
+.hero-title,
+.hero-subtitle,
+.hero-cta-group,
+.hero-bento-grid .bento-card {
+    opacity: 1;
+}
+
+.bento-card {
+    background-color: var(--bg-card-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+}
+
+/* Bento Card 1: AI Generated Showcase Image Card */
+.bento-hero-image-card {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg, 24px);
+    border: 1px solid var(--border-light, #e2e8f0);
+    box-shadow: var(--shadow-card, 0 8px 24px rgba(0, 0, 0, 0.06));
+    min-height: 420px;
+    background: #090d16;
+}
+
+.bento-hero-img,
+.bento-globe-mobile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-globe-mobile-img {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+.bento-hero-globe-card {
+    min-height: 430px;
+    height: 100%;
+    background: #080c14;
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-globe-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.bento-globe-inner {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.bento-hero-image-card:hover .bento-hero-img {
+    transform: scale(1.06);
+}
+
+.bento-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 32px 28px 28px;
+    background: linear-gradient(180deg, transparent 0%, rgba(9, 13, 22, 0.6) 35%, rgba(9, 13, 22, 0.95) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    z-index: 2;
+}
+
+.badge-pill-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 4px;
+}
+
+.bento-image-title {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.3;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.bento-image-desc {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .clean-services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: var(--transition-smooth);
+    cursor: default;
+}
+
+.tag-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tag-pill.tag-accent {
+    background-color: var(--accent-blue);
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: var(--shadow-accent);
+}
+
+.tag-pill.tag-dark {
+    background-color: var(--bg-dark-card);
+    color: #FFF;
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Bento Card 2 & 3: Stats */
+.bento-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stat-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(18, 18, 21, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+.stat-icon-wrapper.accent {
+    background: var(--accent-blue);
+    color: #FFFFFF;
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.stat-footer {
+    border-top: 1px solid var(--border-light);
+    padding-top: 12px;
+}
+
+.badge-mini {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Bento Card 4: Quote */
+.bento-quote {
+    grid-column: 2 / 4;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 28px;
+    min-height: 240px;
+    height: 100%;
+}
+
+.quote-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.quote-icon {
+    font-size: 36px;
+    line-height: 1;
+    color: var(--accent-blue);
+    font-family: Georgia, serif;
+}
+
+.rating-stars {
+    color: #FFB800;
+    font-size: 14px;
+}
+
+.quote-text {
+    font-size: 14.5px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    font-style: italic;
+    height: 76px;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+}
+
+.quote-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-avatar img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.author-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.author-info span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Animated Review Carousel */
+.quote-content-wrapper {
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 1;
+    transform: translateY(0);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.quote-content-wrapper.fade-out {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+.quote-content-wrapper.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.quote-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.review-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.review-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(18, 18, 21, 0.15);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.review-dot:hover {
+    background: rgba(18, 18, 21, 0.35);
+}
+
+.review-dot.active {
+    width: 20px;
+    border-radius: 4px;
+    background: var(--accent-blue);
+}
+

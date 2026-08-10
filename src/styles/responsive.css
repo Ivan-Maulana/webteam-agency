@@ -1,0 +1,360 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .container {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .hero-bento-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .bento-services { grid-column: 1 / 3; }
+    .bento-quote { grid-column: 1 / 3; }
+
+    .dark-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    .popular-card {
+        transform: scale(1);
+    }
+    .popular-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .calc-body-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .feature-item {
+        padding: 20px 18px;
+    }
+    .top-navbar {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        width: 100%;
+    }
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+
+    .hero-title { font-size: 38px; }
+    .hero-subtitle { font-size: 16px; }
+
+    .hero-intro-section {
+        min-height: auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding-top: 0;
+        padding-bottom: 0;
+        box-sizing: border-box;
+        overflow: visible;
+    }
+
+    .hero-intro-section > .container {
+        width: 100%;
+        display: block !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    .hero-header {
+        margin-top: 135px !important;
+        margin-bottom: 0 !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-elevated);
+        padding: 24px;
+        flex-direction: column;
+        display: none;
+    }
+    .nav-links.active {
+        display: flex;
+    }
+
+    .mobile-toggle { display: block; }
+
+    .hero-bento-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    /* Card 1 & 2: 2 Card Statistik ($0 & 100%) â€” Paling Atas (Side-by-Side 2 Kolom) */
+    .bento-stat {
+        grid-row: 1 / 2;
+        padding: 16px 14px;
+        border-radius: 16px;
+    }
+
+    .bento-stat .stat-icon-wrapper {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+    }
+
+    .bento-stat .stat-value {
+        font-size: 26px;
+        margin-bottom: 4px;
+    }
+
+    .bento-stat .stat-label {
+        font-size: 11.5px;
+        line-height: 1.3;
+        margin-bottom: 8px;
+    }
+
+    .bento-stat .stat-footer {
+        padding-top: 8px;
+    }
+
+    .bento-stat .badge-mini {
+        font-size: 10.5px;
+    }
+
+    /* Card 3: Review Card (Testimonial Quote) â€” Di Tengah (Full Width) */
+    .bento-quote {
+        grid-column: 1 / 3;
+        grid-row: 2 / 3;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 245px;
+        height: 245px;
+    }
+
+    .bento-quote .quote-header {
+        margin-bottom: 8px;
+    }
+
+    .bento-quote .quote-text {
+        font-size: 13px;
+        line-height: 1.4;
+        margin-bottom: 12px;
+        height: 76px;
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+    }
+
+    .bento-quote .quote-footer-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .bento-quote .quote-author {
+        gap: 10px;
+    }
+
+    .bento-quote .author-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .bento-quote .author-info strong {
+        font-size: 13px;
+    }
+
+    .bento-quote .author-info span {
+        font-size: 11px;
+    }
+
+    /* Card 4: Globe 3D Card â€” Paling Bawah (Di Bawah Card Review - Full Width) */
+    .bento-hero-globe-card {
+        grid-column: 1 / 3;
+        grid-row: 3 / 4;
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .bento-hero-globe-card .bento-globe-container {
+        display: none !important;
+    }
+
+    .bento-hero-globe-card .bento-globe-mobile-img {
+        display: block;
+    }
+
+    .bento-hero-globe-card .bento-image-overlay {
+        padding: 16px 14px;
+    }
+
+    .bento-hero-globe-card .bento-image-title {
+        font-size: 13.5px;
+        line-height: 1.25;
+        margin-bottom: 4px;
+        font-weight: 700;
+    }
+
+    .bento-hero-globe-card .bento-image-desc {
+        font-size: 11px;
+        line-height: 1.35;
+        color: rgba(255, 255, 255, 0.75);
+        display: block;
+    }
+
+    .bento-hero-globe-card .badge-pill-light {
+        font-size: 9.5px;
+        padding: 3px 8px;
+        margin-bottom: 4px;
+    }
+
+    .bento-quote .quote-author {
+        gap: 10px;
+    }
+
+    .bento-quote .author-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .bento-quote .author-info strong {
+        font-size: 13px;
+    }
+
+    .bento-quote .author-info span {
+        font-size: 11px;
+    }
+
+    .dark-features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-links-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Full-viewport sections pada mobile */
+
+    .hero-bento-section,
+    .dark-feature-section,
+    .pricing-section,
+    .portfolio-section,
+    .faq-section,
+    .cta-banner-section {
+        min-height: auto;
+        padding-top: 100px;
+        padding-bottom: 60px;
+        display: block;
+    }
+
+    .cta-form-card {
+        margin-left: 0;
+    }
+}
+
+/* ==========================================================================
+   FULL-VIEWPORT LAYOUT â€” Container mengisi penuh lebar section
+   ========================================================================== */
+
+/* Section flex: pastikan container mengisi penuh horizontal */
+.hero-intro-section > .container,
+.hero-bento-section > .container,
+.dark-feature-section > .container,
+.pricing-section > .container,
+.portfolio-section > .container,
+.faq-section > .container,
+.cta-banner-section > .container {
+    width: 100%;
+    flex: 1;
+}
+
+/* ==========================================================================
+   PAGE NAVIGATION HINT (Multi-page navigation arrows)
+   ========================================================================== */
+.page-nav-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-light);
+}
+
+.page-nav-next,
+.page-nav-prev {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-light);
+    background: var(--bg-card-light);
+    box-shadow: var(--shadow-subtle);
+    transition: var(--transition-smooth);
+}
+
+.page-nav-next:hover,
+.page-nav-prev:hover {
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    background: rgba(7, 14, 29, 0.05);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+.page-nav-next i,
+.page-nav-prev i {
+    font-size: 18px;
+}
+
+/* Jika hanya ada satu tombol navigasi (halaman pertama/terakhir) */
+.page-nav-hint:has(.page-nav-next):not(:has(.page-nav-prev)) {
+    justify-content: flex-end;
+}
+

@@ -1,0 +1,469 @@
+﻿/* ==========================================================================
+   FAQ CTA BOX (CTA embedded inside FAQ page)
+   ========================================================================== */
+.faq-cta-box {
+    background: var(--bg-dark-card);
+    border-radius: var(--radius-lg);
+    padding: 64px 40px;
+    color: #FFF;
+    text-align: center;
+    margin-top: 60px;
+    box-shadow: var(--shadow-elevated);
+}
+
+.faq-cta-box h2 {
+    color: #FFF;
+    font-size: 36px;
+    font-weight: 800;
+    margin: 20px 0 12px 0;
+    line-height: 1.2;
+}
+
+.faq-cta-box p {
+    color: var(--text-dark-muted);
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.faq-cta-box .cta-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   BACKGROUND FLOATING 3D MODEL (RODIN V2)
+   ========================================================================== */
+.rodin-3d-bg-canvas {
+    position: fixed;
+    top: 50%;
+    right: 2%;
+    transform: translateY(-50%);
+    width: 780px;
+    height: 780px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: visible;
+    z-index: 1;
+    opacity: 0.95;
+    pointer-events: none;
+    filter: drop-shadow(0 20px 40px rgba(7, 14, 29, 0.2));
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rodin-3d-bg-canvas.is-hidden {
+    opacity: 0 !important;
+    transform: translateY(-50%) scale(0.9) !important;
+    pointer-events: none !important;
+}
+
+/* Floating 3D Hexagon Hide/Show Toggle Button */
+.rodin-3d-toggle-btn {
+    position: fixed;
+    top: 92px;
+    right: 24px;
+    z-index: 9995 !important;
+    pointer-events: auto !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+}
+
+.rodin-3d-toggle-btn:hover {
+    background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+.rodin-3d-toggle-btn.is-hidden-state {
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Pass all pointer events through 3D canvas so main page content is interactive */
+.rodin-3d-bg-canvas model-viewer {
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+@media (max-width: 1200px) {
+    .rodin-3d-bg-canvas {
+        width: 400px;
+        height: 400px;
+        right: 0%;
+    }
+}
+
+@media (max-width: 992px) {
+    .rodin-3d-bg-canvas {
+        top: 55%;
+        right: 50%;
+        transform: translate(50%, -50%);
+        width: 320px;
+        height: 320px;
+        opacity: 0.35; /* Subtle background watermark on mobile */
+    }
+}
+
+/* ==========================================================================
+   3D OBJECT FINE-TUNING PANEL & CONTROLS
+   ========================================================================== */
+.rodin-tuner-toggle-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 9999;
+    background: #0F0F12;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.rodin-tuner-toggle-btn:hover {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue-light);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(7, 14, 29, 0.4);
+}
+.rodin-tuner-toggle-btn i {
+    font-size: 16px;
+    color: var(--accent-blue-light);
+}
+.rodin-tuner-toggle-btn:hover i {
+    color: #FFFFFF;
+}
+
+/* Fine Tuner Glass Panel */
+.rodin-tuner-panel {
+    position: fixed;
+    bottom: 74px;
+    left: 24px;
+    z-index: 9999;
+    width: 340px;
+    max-height: calc(100vh - 100px);
+    background: rgba(15, 15, 18, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    color: #F4F4F6;
+    font-family: var(--font-body);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.rodin-tuner-panel.active {
+    display: flex;
+    animation: tunerPanelIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes tunerPanelIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.rodin-tuner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rodin-tuner-title {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rodin-tuner-close {
+    background: none;
+    border: none;
+    color: #A0A0B0;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: var(--transition-smooth);
+}
+.rodin-tuner-close:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tuner-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.tuner-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #A0A0B0;
+    font-weight: 500;
+}
+.tuner-val-badge {
+    background: rgba(7, 14, 29, 0.25);
+    color: var(--accent-blue-light);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid rgba(30, 62, 117, 0.3);
+}
+
+.tuner-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.tuner-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-blue-light);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(46, 91, 136, 0.6);
+    border: 2px solid #FFFFFF;
+    transition: transform 0.15s ease;
+}
+.tuner-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+    background: #FFFFFF;
+}
+
+.tuner-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #A0A0B0;
+    font-weight: 500;
+    padding: 4px 0;
+}
+.tuner-switch {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+}
+.tuner-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.tuner-slider-switch {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255, 255, 255, 0.15);
+    transition: .3s;
+    border-radius: 20px;
+}
+.tuner-slider-switch:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+.tuner-switch input:checked + .tuner-slider-switch {
+    background-color: var(--accent-blue);
+}
+.tuner-switch input:checked + .tuner-slider-switch:before {
+    transform: translateX(16px);
+}
+
+.tuner-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.tuner-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: var(--transition-smooth);
+}
+.tuner-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #A0A0B0;
+}
+.tuner-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+}
+.tuner-btn-primary {
+    background: var(--accent-blue);
+    color: #FFFFFF;
+}
+.tuner-btn-primary:hover {
+    background: var(--accent-blue-hover);
+}
+
+.tuner-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0F0F12;
+    border: 1px solid var(--accent-blue-light);
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 30px rgba(7, 14, 29, 0.3);
+}
+.tuner-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   GLOBE CDN FINE-TUNING PANEL & CONTROLLER
+   ========================================================================== */
+.globe-tuner-toggle-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    background: rgba(15, 15, 18, 0.85);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+.globe-tuner-toggle-btn:hover {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue-light);
+    box-shadow: 0 4px 16px rgba(7, 14, 29, 0.4);
+}
+
+.globe-tuner-panel {
+    position: absolute;
+    top: 52px;
+    right: 16px;
+    z-index: 101;
+    width: 290px;
+    max-height: calc(100% - 65px);
+    overflow-y: auto;
+    background: rgba(9, 13, 22, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: var(--radius-md, 16px);
+    padding: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: tunerPanelIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.globe-tuner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.globe-tuner-title {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.globe-tuner-close {
+    background: none;
+    border: none;
+    color: #A0A0B0;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+.globe-tuner-close:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.1);
+}
+

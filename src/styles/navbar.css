@@ -1,0 +1,474 @@
+﻿/* ==========================================================================
+   TOP MINI NAVBAR (#09090B)
+   ========================================================================== */
+.top-navbar {
+    background-color: #09090B !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    color: #94A3B8;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1001;
+    line-height: 1.4;
+    transition: var(--transition-smooth);
+}
+
+.top-navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 38px;
+    padding-top: 0;
+    padding-bottom: 0;
+    gap: 16px;
+}
+
+.top-navbar-left,
+.top-navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Running Promotion Marquee Styles */
+.top-navbar-promo-wrapper {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0px, #000 45px, #000 calc(100% - 45px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0px, #000 45px, #000 calc(100% - 45px), transparent 100%);
+}
+
+.top-navbar-promo-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    white-space: nowrap;
+    will-change: transform;
+}
+
+.top-navbar-promo-track.seamless-loop {
+    animation: promoSeamlessMarquee 38s linear infinite;
+}
+
+.top-navbar-promo-wrapper:hover .top-navbar-promo-track {
+    animation-play-state: paused;
+}
+
+@keyframes promoSeamlessMarquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.promo-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 32px;
+}
+
+.promo-item.wide-gap {
+    padding-right: 320px;
+}
+
+.promo-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
+    border-radius: 999px;
+    color: #FFFFFF;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.promo-text {
+    color: #F8FAFC;
+    font-weight: 500;
+    font-size: 12.5px;
+}
+
+.promo-coupon-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.promo-coupon-label {
+    color: #94A3B8;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.promo-coupon-code {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px dashed rgba(255, 255, 255, 0.35);
+    color: #FFFFFF;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-family: 'Plus Jakarta Sans', monospace, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.promo-coupon-code:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.promo-coupon-code.copied {
+    background: #10B981;
+    border-color: #10B981;
+    color: #09090B;
+}
+
+.promo-coupon-code i {
+    font-size: 12px;
+}
+
+.copied-tooltip {
+    position: absolute;
+    bottom: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10B981;
+    color: #000000;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.promo-separator {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 10px;
+    margin-left: 6px;
+}
+
+.top-nav-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    background: rgba(30, 62, 117, 0.45);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 999px;
+    color: #38BDF8;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #10B981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10B981;
+}
+
+.top-nav-text {
+    color: #CBD5E1;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.top-nav-divider {
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 11px;
+}
+
+.top-nav-link {
+    color: #94A3B8;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.top-nav-link:hover {
+    color: #FFFFFF;
+}
+
+.top-nav-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+/* Social media list in top navbar */
+.top-nav-socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-nav-social-link {
+    color: #94A3B8;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.top-nav-social-link i {
+    font-size: 14px;
+}
+
+.top-nav-social-link:hover {
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* Language Selector in top navbar */
+.top-nav-lang-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #E2E8F0;
+    transition: all 0.2s ease;
+}
+
+.top-nav-lang-picker:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.top-nav-lang-btn {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 7px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.top-nav-lang-btn:hover {
+    color: #FFFFFF;
+}
+
+.top-nav-lang-btn.active {
+    background: #FFFFFF;
+    color: #09090B;
+    font-weight: 700;
+}
+
+.top-nav-lang-text {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0 2px;
+    transition: color 0.2s ease;
+}
+
+.top-nav-lang-text:hover {
+    color: #FFFFFF;
+}
+
+.top-nav-lang-text.active {
+    color: #FFFFFF;
+    font-weight: 700;
+    border-bottom: 1.5px solid #FFFFFF;
+}
+
+@media (max-width: 640px) {
+    .top-nav-hide-mobile {
+        display: none !important;
+    }
+}
+
+.top-nav-action-btn {
+    background: linear-gradient(135deg, #1E3E75 0%, #070E1D 100%);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.25s ease;
+}
+
+.top-nav-action-btn:hover {
+    background: #1E3E75;
+    border-color: #38BDF8;
+    color: #38BDF8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+}
+
+.desktop-only-inline {
+    display: inline-flex;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR (Standard Full-Width Header)
+   ========================================================================== */
+.site-header {
+    position: fixed;
+    top: 38px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: transparent;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    border-bottom: 1px solid transparent;
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+
+.site-header.scrolled,
+.site-header.mobile-open {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    margin-right: 28px;
+}
+
+/* Card pembungkus ikon + teks logo */
+.brand-logo-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 6px 12px 6px 8px;
+}
+
+.brand-text {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.logo-icon {
+    width: auto;
+    height: auto;
+    background: transparent;
+    color: var(--text-primary);
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-icon svg {
+    display: block;
+}
+
+.brand-logo .dot {
+    color: var(--accent-blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-item {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 18px;
+    display: inline-block;
+    background: transparent;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--accent-blue);
+    background: transparent;
+    transform: scale(1.1);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobile-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 26px;
+    cursor: pointer;
+}
+

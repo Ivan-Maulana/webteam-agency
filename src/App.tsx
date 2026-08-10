@@ -201,7 +201,7 @@ export const App: React.FC = () => {
 
     const heroElements = [heroBadge, heroTitle, heroSubtitle, heroPartners].filter(Boolean);
 
-    if (heroElements.length > 0) {
+    if (!isMobile && heroElements.length > 0) {
       gsap.set(heroElements, { y: 20, opacity: 0 });
       if (bentoCards.length > 0) {
         gsap.set(bentoCards, { y: 30, opacity: 0 });

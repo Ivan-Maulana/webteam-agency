@@ -1,0 +1,186 @@
+﻿/* ==========================================================================
+   CTA BANNER & FOOTER
+   ========================================================================== */
+.cta-banner-section {
+    width: 100%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.cta-box {
+    width: 100%;
+    background-color: #09090c;
+    position: relative;
+    border-radius: 0;
+    padding: 80px 48px;
+    color: #FFF;
+    box-shadow: none;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.cta-parallax-bg {
+    position: absolute !important;
+    top: -20%;
+    left: 0;
+    width: 100%;
+    height: 140%;
+    object-fit: cover;
+    object-position: center 25%;
+    pointer-events: none;
+    z-index: 0 !important;
+    will-change: transform;
+}
+
+.cta-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9, 9, 12, 0.94) 0%, rgba(9, 9, 12, 0.75) 45%, rgba(9, 9, 12, 0.15) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cta-box > :not(.cta-parallax-bg) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Transparent Left Contact Form Styling */
+.cta-form-card {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: none;
+    margin-left: 300px;
+}
+
+.cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cta-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cta-form label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    letter-spacing: -0.01em;
+}
+
+.cta-form .input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cta-form .input-icon-wrapper i {
+    position: absolute;
+    left: 16px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.cta-form .input-icon-wrapper.textarea-wrapper i {
+    top: 16px;
+}
+
+.cta-form input,
+.cta-form textarea {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    border: none !important;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #FFFFFF !important;
+    transition: var(--transition-smooth);
+}
+
+/* Prevent browser autofill white background override */
+.cta-form input:-webkit-autofill,
+.cta-form input:-webkit-autofill:hover,
+.cta-form input:-webkit-autofill:focus,
+.cta-form textarea:-webkit-autofill,
+.cta-form textarea:-webkit-autofill:hover,
+.cta-form textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFFFFF !important;
+    -webkit-box-shadow: 0 0 0px 1000px #17171C inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.cta-form textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+.cta-form input::placeholder,
+.cta-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.cta-form input:focus,
+.cta-form textarea:focus {
+    border: none !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Text-Only Borderless Submit Button (No Blue Color) */
+.cta-submit-btn {
+    background: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: #FFFFFF !important;
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    margin-top: 6px;
+    transition: var(--transition-smooth);
+    width: fit-content;
+}
+
+.cta-submit-btn:hover {
+    color: #FFFFFF !important;
+    opacity: 0.85;
+    transform: translateX(4px);
+}
+
+.cta-submit-btn i {
+    font-size: 16px;
+    color: #FFFFFF !important;
+    transition: transform 0.3s ease;
+}
+
+.cta-submit-btn:hover i {
+    transform: translateX(4px);
+}
+
