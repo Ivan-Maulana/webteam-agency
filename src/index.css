@@ -8802,12 +8802,11 @@ input:checked + .slider:before { transform: translateX(22px); }
     }
 
     .mobile-reveal-word {
-        display: inline-block;
+        display: inline;
         opacity: 0.15;
         color: #000000 !important;
         margin-right: 0.22em;
         will-change: opacity;
-        transition: opacity 0.08s ease-out;
     }
 }
 
