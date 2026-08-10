@@ -10,6 +10,7 @@ import { ProcessTimeline } from './components/ProcessTimeline';
 import { Features } from './components/Features';
 import { PricingTable } from './components/PricingTable';
 import { CardSwapSection } from './components/CardSwapSection';
+import { BrandCollaboration } from './components/BrandCollaboration';
 import { Portfolio } from './components/Portfolio';
 import { FAQ } from './components/FAQ';
 import { CTA } from './components/CTA';
@@ -309,6 +310,7 @@ export const App: React.FC = () => {
         <ProcessTimeline onOpenConsultModal={() => setIsConsultModalOpen(true)} />
         <PricingTable onOpenConsultModal={() => setIsConsultModalOpen(true)} />
         <CardSwapSection config={cardSwapConfig} />
+        <BrandCollaboration />
         <FAQ />
         <CTA />
       </main>

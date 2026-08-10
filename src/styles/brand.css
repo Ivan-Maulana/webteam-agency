@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    BRAND COLLABORATION SECTION STYLES
    ========================================================================== */
 
@@ -438,36 +438,106 @@
 }
 
 /* ==========================================================================
-   OUR CLIENTS GRID SECTION (Exact layout matching client brand matrix)
+   OUR CLIENTS SECTION (Single Noble Game Logo Display - Dark Theme #09090B)
    ========================================================================== */
 .our-clients-section {
-    padding: 100px 0 80px;
-    background-color: var(--bg-main);
+    padding: 60px 0 20px;
+    background-color: #09090B;
     position: relative;
     z-index: 10;
-    margin-top: 0;
-    border-radius: 40px 40px 0 0;
-    box-shadow: 0 -30px 70px rgba(0, 0, 0, 0.12);
-    border-top: 1px solid rgba(18, 18, 21, 0.08);
+    text-align: center;
 }
 
-@media (max-width: 1200px) {
-    .our-clients-section {
-        border-radius: 32px 32px 0 0;
-    }
+.our-clients-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #3B82F6;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.our-clients-title {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 800;
+    color: #FFFFFF !important;
+    letter-spacing: normal;
+    margin: 0 !important;
+    line-height: 1.1;
+}
+
+.our-clients-single-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 0 12px;
+}
+
+.client-single-logo-img {
+    max-height: 80px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 4px 16px rgba(255, 255, 255, 0.1));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.client-single-logo-img:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 8px 24px rgba(255, 255, 255, 0.2));
+}
+
+.client-website-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    color: #3B82F6 !important;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-top: 0 !important;
+    margin-bottom: 24px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.client-website-link:hover {
+    color: #60A5FA !important;
+    background: transparent;
+    border: none;
+    transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {
     .our-clients-section {
-        padding-top: 80px;
-        border-radius: 24px 24px 0 0;
+        padding: 50px 0 20px;
+        background-color: #09090B;
     }
-}
-
-@media (max-width: 480px) {
-    .our-clients-section {
-        padding-top: 60px;
-        border-radius: 20px 20px 0 0;
+    .our-clients-title {
+        font-size: 38px;
+        color: #FFFFFF !important;
+        margin: 0 !important;
+        line-height: 1.1;
+    }
+    .client-single-logo-img {
+        max-height: 60px;
+    }
+    .client-website-link {
+        font-size: 13.5px;
+        color: #3B82F6 !important;
+        margin-top: 0 !important;
+        margin-bottom: 20px;
     }
 }
 
