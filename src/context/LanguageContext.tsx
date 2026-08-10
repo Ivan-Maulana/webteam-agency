@@ -110,6 +110,7 @@ export interface Translations {
       badge: string;
       title: string;
       subtitle: string;
+      subtitleMobile?: string;
       headers: {
         feature: string;
         webteam: string;
@@ -128,6 +129,7 @@ export interface Translations {
       summaryBadge: string;
       summaryTitle: string;
       summaryText: string;
+      summaryTextMobile?: string;
       ctaButton: string;
     };
   };
@@ -561,6 +563,7 @@ const translationsData: Record<Language, Translations> = {
         badge: 'Webteam vs AI Builders (Lovable & Emergent)',
         title: 'Mengapa Memilih Webteam',
         subtitle: 'Platform AI seperti Lovable.dev dan Emergent.sh populer untuk vibe coding, namun memerlukan waktu, keahlian prompt, dan debugging manual. Webteam memberikan solusi terima beres 100% managed.',
+        subtitleMobile: 'Webteam menghadirkan solusi 100% terima beres tanpa pusing urus prompt manual & debugging.',
         headers: {
           feature: 'Aspek Perbandingan',
           webteam: 'Webteam',
@@ -623,6 +626,7 @@ const translationsData: Record<Language, Translations> = {
         summaryBadge: 'Kesimpulan Utama',
         summaryTitle: 'Pilih Yang Tepat Untuk Kebutuhan Anda',
         summaryText: 'Jika Anda developer yang ingin merakit prototype sendiri, Lovable & Emergent adalah alat yang bagus. Namun jika Anda pemilik bisnis yang sibuk dan ingin memiliki website profesional yang langsung aktif tanpa menguras waktu & tanpa mengerti koding, Webteam Agency adalah pilihan paling hemat & praktis.',
+        summaryTextMobile: 'Solusi paling cerdas & terjangkau untuk pemilik bisnis yang menginginkan website live tanpa buang waktu prompting.',
         ctaButton: 'Diskusi Konsultasi Gratis',
       },
     },
@@ -1061,6 +1065,7 @@ const translationsData: Record<Language, Translations> = {
         badge: 'Webteam vs AI Builders (Lovable & Emergent)',
         title: 'Why Choose Webteam',
         subtitle: 'AI platforms like Lovable.dev and Emergent.sh are popular for vibe coding, but they require prompt tuning, debugging, and hours of your time. Webteam delivers a 100% managed, hassle-free solution.',
+        subtitleMobile: 'Webteam delivers a 100% managed, hassle-free solution without manual prompting & debugging.',
         headers: {
           feature: 'Comparison Aspect',
           webteam: 'Webteam',
@@ -1123,6 +1128,7 @@ const translationsData: Record<Language, Translations> = {
         summaryBadge: 'Bottom Line',
         summaryTitle: 'Choose The Smart Path For Your Business',
         summaryText: 'If you are a developer looking to prototype apps, Lovable and Emergent are great tools. But if you are a busy business owner who wants a high-performing live website without wasting hours prompting or debugging code, Webteam Agency is the smartest and most affordable solution.',
+        summaryTextMobile: 'The smartest & most affordable solution for business owners wanting a live website without wasting time prompting.',
         ctaButton: 'Free Consultation',
       },
     },

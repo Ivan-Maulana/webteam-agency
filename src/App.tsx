@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,10 +14,7 @@ import { Portfolio } from './components/Portfolio';
 import { FAQ } from './components/FAQ';
 import { CTA } from './components/CTA';
 import { Footer } from './components/Footer';
-import { ConsultModal } from './components/ConsultModal';
-// import { RodinViewer } from './components/RodinViewer';
 import { SalesToast } from './components/SalesToast';
-import { LiveChatMockup } from './components/LiveChatMockup';
 import { ShapeGrid } from './components/ShapeGrid';
 import {
   ShapeGridControl,
@@ -25,6 +22,9 @@ import {
   FreeFontConfigState,
   CardSwapConfigState
 } from './components/ShapeGridControl';
+
+const ConsultModal = lazy(() => import('./components/ConsultModal').then(m => ({ default: m.ConsultModal })));
+const LiveChatMockup = lazy(() => import('./components/LiveChatMockup').then(m => ({ default: m.LiveChatMockup })));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -176,18 +176,12 @@ export const App: React.FC = () => {
       touchMultiplier: 2,
     });
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
+    const updateLenis = (time: number) => {
+      lenis.raf(time * 1000);
+    };
 
     lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-
+    gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
     // GSAP Hero Animations
@@ -222,31 +216,35 @@ export const App: React.FC = () => {
       }
     }
 
-    // Stacked Card Pinning Parallax Effect:
-    // Hero Bento pins cleanly at top 80px while ProcessTimeline (#proses) slides UP over top of it
-    const heroBento = document.querySelector('.hero-bento-section');
-    const nextSection = document.querySelector('#proses');
+    // Stacked Card Pinning Parallax Effect (Hanya aktif untuk layar Desktop > 768px):
+    ScrollTrigger.matchMedia({
+      '(min-width: 769px)': function () {
+        const heroBento = document.querySelector('.hero-bento-section');
+        const nextSection = document.querySelector('#proses');
 
-    if (heroBento && nextSection) {
-      ScrollTrigger.create({
-        trigger: heroBento,
-        start: 'top 80px',
-        endTrigger: nextSection,
-        end: 'top 80px',
-        pin: true,
-        pinSpacing: false,
-        scrub: true,
-        onUpdate: (self) => {
-          const p = self.progress;
-          gsap.set(heroBento, {
-            scale: 1 - p * 0.04,
-            opacity: 1 - p * 0.35,
+        if (heroBento && nextSection) {
+          ScrollTrigger.create({
+            trigger: heroBento,
+            start: 'top 80px',
+            endTrigger: nextSection,
+            end: 'top 80px',
+            pin: true,
+            pinSpacing: false,
+            scrub: true,
+            onUpdate: (self) => {
+              const p = self.progress;
+              gsap.set(heroBento, {
+                scale: 1 - p * 0.04,
+                opacity: 1 - p * 0.35,
+              });
+            },
           });
-        },
-      });
-    }
+        }
+      },
+    });
 
     return () => {
+      gsap.ticker.remove(updateLenis);
       lenis.destroy();
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
@@ -306,17 +304,14 @@ export const App: React.FC = () => {
       {/* Footer */}
       <Footer />
 
-      {/* Modal Consultation Form */}
-      <ConsultModal isOpen={isConsultModalOpen} onClose={() => setIsConsultModalOpen(false)} />
+      {/* Lazy Loaded Modal & Widgets */}
+      <Suspense fallback={null}>
+        {/* Modal Consultation Form */}
+        <ConsultModal isOpen={isConsultModalOpen} onClose={() => setIsConsultModalOpen(false)} />
 
-      {/* Floating 3D Rodin Model & Control Widget (Disabled to optimize performance) */}
-      {/* <RodinViewer /> */}
-
-      {/* Recent Sales / Purchase Notification Toast (Bottom-Left) - Hidden for now */}
-      {/* <SalesToast onOpenConsultModal={() => setIsConsultModalOpen(true)} /> */}
-
-      {/* Live Chat Mockup Floating Widget (Bottom-Right, No Label, Monochrome Dark) */}
-      <LiveChatMockup onOpenConsultModal={() => setIsConsultModalOpen(true)} />
+        {/* Live Chat Mockup Floating Widget */}
+        <LiveChatMockup onOpenConsultModal={() => setIsConsultModalOpen(true)} />
+      </Suspense>
 
       {/* Interactive Visual Fine-Tuning Control Widget (CardSwap + Grid + Font) - Hidden for now */}
       {/* 

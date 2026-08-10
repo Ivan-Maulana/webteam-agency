@@ -64,6 +64,7 @@ export function GlobeCdn({
   const dragOffset = useRef({ phi: 0, theta: 0 });
   const phiOffsetRef = useRef(0);
   const thetaOffsetRef = useRef(0);
+  const isVisibleRef = useRef(true);
   const isPausedRef = useRef(false);
   const [traffic, setTraffic] = useState(() =>
     defaultArcs.map((a, i) => ({ id: a.id, value: [420, 380, 290, 185, 156, 134][i] || 100 }))
@@ -71,13 +72,14 @@ export function GlobeCdn({
 
   useEffect(() => {
     const interval = setInterval(() => {
+      if (document.hidden || !isVisibleRef.current) return;
       setTraffic((data) =>
         data.map((t) => ({
           ...t,
           value: Math.max(50, t.value + Math.floor(Math.random() * 21) - 10),
         }))
       );
-    }, 250);
+    }, 1200);
     return () => clearInterval(interval);
   }, []);
 
@@ -121,11 +123,34 @@ export function GlobeCdn({
     let globe: ReturnType<typeof createGlobe> | null = null;
     let phi = 0;
 
+    // IntersectionObserver to pause rendering when Globe is offscreen
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+        if (!entry.isIntersecting) {
+          isPausedRef.current = true;
+        } else if (pointerInteracting.current === null) {
+          isPausedRef.current = false;
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(canvas);
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        isPausedRef.current = true;
+      } else if (isVisibleRef.current && pointerInteracting.current === null) {
+        isPausedRef.current = false;
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     function init() {
       const width = canvas.offsetWidth || globeSize;
       if (width === 0) return;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       if (globe) {
         globe.destroy();
@@ -140,7 +165,7 @@ export function GlobeCdn({
         theta: baseTheta,
         dark: darkTheme,
         diffuse: 1.5,
-        mapSamples: 16000,
+        mapSamples: 10000,
         mapBrightness: mapBrightness,
         baseColor: [0.1, 0.15, 0.25],
         markerColor: [0.2, 0.7, 1],
@@ -166,6 +191,8 @@ export function GlobeCdn({
     init();
 
     return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (globe) globe.destroy();
     };
   }, [markers, arcs, rotSpeed, baseTheta, mapBrightness, darkTheme, globeSize]);

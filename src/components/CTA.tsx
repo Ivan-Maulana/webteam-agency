@@ -54,10 +54,12 @@ export const CTA: React.FC = () => {
       <div className="cta-box" data-gsap="scale-up">
         {/* Parallax Background Layer */}
         <img
-          src="/CTA.jpeg"
+          src="/CTA.webp"
           className="cta-parallax-bg"
           ref={bgRef}
           alt="Contact background"
+          loading="lazy"
+          decoding="async"
         />
 
         <div className="cta-form-card">

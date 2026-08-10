@@ -95,16 +95,18 @@ export const CompareSlider: React.FC = () => {
             onTouchEnd={() => setIsDragging(false)}
             onTouchMove={handleTouchMove}
           >
-            {/* Base Layer: Custom Webteam Design (After - Compare 2.png) */}
+            {/* Base Layer: Custom Webteam Design (After - Compare 2.webp) */}
             <div className="compare-image-layer compare-after-layer">
               <img
-                src="/Compare 2.png"
+                src="/Compare 2.webp"
                 alt="Webteam Agency Custom Design"
                 className="compare-img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
-            {/* Overlay Layer: Generic AI Template (Before - Compare 1.png) clipped */}
+            {/* Overlay Layer: Generic AI Template (Before - Compare 1.webp) clipped */}
             <div
               className="compare-image-layer compare-before-layer"
               style={{
@@ -112,9 +114,11 @@ export const CompareSlider: React.FC = () => {
               }}
             >
               <img
-                src="/Compare 1.png"
+                src="/Compare 1.webp"
                 alt="Generic AI Template Design"
                 className="compare-img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 

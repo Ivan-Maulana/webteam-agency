@@ -158,13 +158,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultModal }) => {
             >
               {t.navbar.navFaq}
             </a>
+
+            {/* Login button inside Mobile Burger Menu */}
+            <button
+              type="button"
+              className="nav-login-btn mobile-nav-login"
+              disabled
+              title={isEn ? 'Fitur Login Sedang Nonaktif' : 'Fitur Login Sedang Nonaktif'}
+            >
+              <i className="ri-user-3-line" />
+              <span>{isEn ? 'Login' : 'Masuk'}</span>
+            </button>
           </nav>
 
           {/* Action Group at Far Right */}
           <div className="nav-actions">
             <button
               type="button"
-              className="nav-login-btn"
+              className="nav-login-btn desktop-nav-login"
               disabled
               title={isEn ? 'Fitur Login Sedang Nonaktif' : 'Fitur Login Sedang Nonaktif'}
             >

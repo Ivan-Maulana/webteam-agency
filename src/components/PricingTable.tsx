@@ -6,9 +6,17 @@ interface PricingTableProps {
 }
 
 export const PricingTable: React.FC<PricingTableProps> = ({ onOpenConsultModal }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { pricing } = t;
   const [hoveredColumn, setHoveredColumn] = useState<string | null>(null);
+  const [expandedPlans, setExpandedPlans] = useState<Record<string, boolean>>({});
+
+  const toggleExpandPlan = (planId: string) => {
+    setExpandedPlans((prev) => ({
+      ...prev,
+      [planId]: !prev[planId],
+    }));
+  };
 
   const renderValue = (val: string | boolean, planId: string) => {
     const isHovered = hoveredColumn === planId;
@@ -206,12 +214,132 @@ export const PricingTable: React.FC<PricingTableProps> = ({ onOpenConsultModal }
           </div>
         </div>
 
+        {/* Mobile Swipeable Pricing Cards Carousel (Mobile only) */}
+        <div className="pricing-mobile-carousel-wrapper">
+          <div className="pricing-mobile-carousel">
+            {pricing.plans.map((plan) => (
+              <div key={plan.id} className={`pricing-mobile-card ${plan.id}`}>
+                <div className="mobile-card-top">
+                  {plan.badgeText ? (
+                    <span className="mobile-plan-badge">{plan.badgeText}</span>
+                  ) : (
+                    <span className="mobile-plan-badge-space" />
+                  )}
+                  <h3 className="mobile-plan-name">{plan.name}</h3>
+                  <p className="mobile-plan-desc">{plan.desc}</p>
+                </div>
+
+                <div className="mobile-plan-price-box">
+                  <div className="mobile-plan-price-main">
+                    <span className="mobile-plan-price-amount">{plan.price}</span>
+                    <span className="mobile-plan-price-period">{plan.period}</span>
+                  </div>
+                  {plan.discountNote && (
+                    <p className="mobile-discount-line">{plan.discountNote}</p>
+                  )}
+                  {plan.discountNote2 && (
+                    <p className="mobile-discount-line">{plan.discountNote2}</p>
+                  )}
+                </div>
+
+                <div className="mobile-plan-action">
+                  <button
+                    type="button"
+                    className={`pricing-btn ${plan.buttonStyle === 'filled' ? 'btn-dark' : 'btn-outline'}`}
+                    onClick={onOpenConsultModal}
+                  >
+                    <span>{plan.buttonText}</span>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div className="mobile-plan-features">
+                  <h4 className="mobile-features-title">{pricing.featuresTitle}</h4>
+                  {(() => {
+                    const validFeatures = pricing.featureRows.filter(
+                      (row) => row[plan.id as keyof typeof row] !== false
+                    );
+
+                    // Prioritaskan fitur kunci (termasuk Respons Support Layer & Chat Konsultasi) ke posisi teratas
+                    const sortedFeatures = [...validFeatures].sort((a, b) => {
+                      const priorityKeys = ['support', 'respons', 'konsultasi', 'chat', 'layer'];
+                      const aHasPriority = priorityKeys.some((k) => a.name.toLowerCase().includes(k));
+                      const bHasPriority = priorityKeys.some((k) => b.name.toLowerCase().includes(k));
+                      if (aHasPriority && !bHasPriority) return -1;
+                      if (!aHasPriority && bHasPriority) return 1;
+                      return 0;
+                    });
+
+                    const isExpanded = !!expandedPlans[plan.id];
+                    const visibleFeatures = isExpanded ? sortedFeatures : sortedFeatures.slice(0, 6);
+
+                    return (
+                      <>
+                        <ul className="mobile-features-list">
+                          {visibleFeatures.map((row, idx) => {
+                            const val = row[plan.id as keyof typeof row];
+                            return (
+                              <li key={idx} className="mobile-feature-item">
+                                <i className="ri-check-line mobile-check-icon" />
+                                <span>
+                                  <strong>{row.name}:</strong>{' '}
+                                  {typeof val === 'string' && val !== '' ? val : typeof val === 'boolean' ? (val ? (language === 'EN' ? 'Included' : 'Termasuk') : '') : ''}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+
+                        {sortedFeatures.length > 6 && (
+                          <button
+                            type="button"
+                            className="mobile-show-more-btn"
+                            onClick={() => toggleExpandPlan(plan.id)}
+                          >
+                            <span>
+                              {isExpanded
+                                ? language === 'EN'
+                                  ? 'Show Less'
+                                  : 'Sembunyikan Fitur'
+                                : language === 'EN'
+                                ? `+${sortedFeatures.length - 6} More Features`
+                                : `+${sortedFeatures.length - 6} Fitur Lainnya`}
+                            </span>
+                            <i className={isExpanded ? 'ri-chevron-up-line' : 'ri-chevron-down-line'} />
+                          </button>
+                        )}
+                      </>
+                    );
+                  })()}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mobile-carousel-swipe-hint">
+            <i className="ri-swipe-line" />
+            <span>Geser untuk melihat paket lainnya &rarr;</span>
+          </div>
+        </div>
+
         {/* AI Comparison Block Below Pricing Table */}
         {pricing.aiComparison && (
           <div className="ai-comparison-section-wrapper">
             <div className="ai-comparison-header text-center">
               <h3 className="ai-comparison-title">{pricing.aiComparison.title}</h3>
-              <p className="ai-comparison-subtitle">{pricing.aiComparison.subtitle}</p>
+              <p className="ai-comparison-subtitle desktop-only">{pricing.aiComparison.subtitle}</p>
+              <p className="ai-comparison-subtitle mobile-only">{pricing.aiComparison.subtitleMobile || pricing.aiComparison.subtitle}</p>
             </div>
 
             <div className="ai-comparison-table-wrapper">
@@ -258,11 +386,63 @@ export const PricingTable: React.FC<PricingTableProps> = ({ onOpenConsultModal }
               </table>
             </div>
 
+            {/* Mobile AI Comparison Cards (Shown on mobile screens <= 768px) */}
+            <div className="ai-comparison-mobile-cards-wrapper">
+              <div className="ai-comparison-mobile-cards">
+                {pricing.aiComparison.rows.map((row, idx) => (
+                  <div key={idx} className="ai-comp-mobile-card">
+                    <div className="ai-comp-card-header">
+                      <h4 className="ai-comp-card-title">{row.feature}</h4>
+                    </div>
+
+                    <div className="ai-comp-rows-list">
+                      {/* Webteam Row */}
+                      <div className="ai-comp-row webteam-row">
+                        <div className="webteam-content-left">
+                          <div className="brand-badge-group">
+                            <img src="/hexagon-logo.svg" alt="Webteam Agency" className="brand-icon" />
+                            <span className="brand-title">Webteam Agency</span>
+                          </div>
+                          <p className="row-value-text">{row.webteam}</p>
+                        </div>
+                        <div className="webteam-content-right">
+                          <span className="winner-pill-icon" aria-label="Unggul">
+                            <i className="ri-checkbox-circle-fill" />
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Lovable Row */}
+                      <div className="ai-comp-row competitor-row">
+                        <div className="ai-comp-row-header">
+                          <img src="/Lovable logo v2.png" alt="Lovable" className="competitor-logo-img lovable" />
+                        </div>
+                        <p className="row-value-text">{row.lovable}</p>
+                      </div>
+
+                      {/* Emergent Row */}
+                      <div className="ai-comp-row competitor-row">
+                        <div className="ai-comp-row-header">
+                          <img src="/Emergent logo v2.png" alt="Emergent" className="competitor-logo-img emergent" />
+                        </div>
+                        <p className="row-value-text">{row.emergent}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mobile-carousel-swipe-hint">
+                <i className="ri-swipe-line" />
+                <span>Geser untuk melihat komparasi lainnya &rarr;</span>
+              </div>
+            </div>
+
             {/* Bottom Summary Banner */}
             <div className="ai-comparison-summary-card">
               <div className="summary-left">
                 <h4 className="summary-title">{pricing.aiComparison.summaryTitle}</h4>
-                <p className="summary-text">{pricing.aiComparison.summaryText}</p>
+                <p className="summary-text desktop-only">{pricing.aiComparison.summaryText}</p>
+                <p className="summary-text mobile-only">{pricing.aiComparison.summaryTextMobile || pricing.aiComparison.summaryText}</p>
               </div>
               <div className="summary-right">
                 <button

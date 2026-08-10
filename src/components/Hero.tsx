@@ -77,9 +77,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
             <div className="hero-partners-strip">
               {t.hero.partnerLabel && <span className="hero-partners-label">{t.hero.partnerLabel}</span>}
               <div className="partner-logos-list">
-                <img src="/Claude_Logo_2023.png" alt="Claude AI Logo" className="partner-logo-img claude-logo" title="Claude AI" />
-                <img src="/Moonshot AI Logo - Black - 12539x2048 - zonalogo.com.png" alt="Moonshot AI Logo" className="partner-logo-img moonshot-logo" title="Moonshot AI" />
-                <img src="/grok-logo-png_seeklogo-613403.png" alt="Grok Logo" className="partner-logo-img grok-logo" title="Grok AI" />
+                <img src="/Claude_Logo_2023.webp" alt="Claude AI Logo" className="partner-logo-img claude-logo" title="Claude AI" decoding="async" />
+                <img src="/moonshot-ai-logo-black.webp" alt="Moonshot AI Logo" className="partner-logo-img moonshot-logo" title="Moonshot AI" decoding="async" />
+                <img src="/grok-logo-png_seeklogo-613403.png" alt="Grok Logo" className="partner-logo-img grok-logo" title="Grok AI" decoding="async" />
               </div>
             </div>
 
@@ -137,10 +137,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
                 <i className="ri-rocket-2-line"></i>
               </div>
               <div className="stat-value">
-                <span className="counter-float" data-target="99.9">
+                <span className="counter-float" data-target="100">
                   {t.hero.stat2Value}
                 </span>
-                %
               </div>
               <div className="stat-label">{t.hero.stat2Label}</div>
               <div className="stat-footer">
