@@ -16,6 +16,9 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) => {
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [isFade, setIsFade] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && (window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent))
+  );
   const { t, language } = useLanguage();
 
   const mobileSectionRef = useRef<HTMLElement>(null);
@@ -148,7 +151,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
             {/* Card 1: 3D Interactive Globe CDN Showcase */}
             <div className="bento-card bento-hero-image-card bento-hero-globe-card">
               <div className="bento-globe-container">
-                <GlobeCdn className="bento-globe-inner" />
+                {!isMobile && <GlobeCdn className="bento-globe-inner" />}
               </div>
               <img
                 src="/Globe.png"
