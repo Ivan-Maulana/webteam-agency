@@ -169,20 +169,28 @@ export const App: React.FC = () => {
   };
 
   useEffect(() => {
-    // Lenis Smooth Scroll Initialization
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
-    });
+    // Check if user is on mobile screen or mobile device
+    const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
-    const updateLenis = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+    let lenis: Lenis | null = null;
+    let updateLenis: ((time: number) => void) | null = null;
 
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(0);
+    // Lenis Smooth Scroll Initialization (Non-mobile only)
+    if (!isMobile) {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        touchMultiplier: 2,
+      });
+
+      updateLenis = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(updateLenis);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     // GSAP Hero Animations
     const heroBadge = document.querySelector('.hero-badge');
@@ -244,8 +252,12 @@ export const App: React.FC = () => {
     });
 
     return () => {
-      gsap.ticker.remove(updateLenis);
-      lenis.destroy();
+      if (updateLenis) {
+        gsap.ticker.remove(updateLenis);
+      }
+      if (lenis) {
+        lenis.destroy();
+      }
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
   }, []);

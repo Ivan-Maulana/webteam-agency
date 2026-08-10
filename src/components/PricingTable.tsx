@@ -389,47 +389,61 @@ export const PricingTable: React.FC<PricingTableProps> = ({ onOpenConsultModal }
             {/* Mobile AI Comparison Cards (Shown on mobile screens <= 768px) */}
             <div className="ai-comparison-mobile-cards-wrapper">
               <div className="ai-comparison-mobile-cards">
-                {pricing.aiComparison.rows.map((row, idx) => (
-                  <div key={idx} className="ai-comp-mobile-card">
-                    <div className="ai-comp-card-header">
-                      <h4 className="ai-comp-card-title">{row.feature}</h4>
-                    </div>
+                {(() => {
+                  const pairedCards = [];
+                  const rows = pricing.aiComparison.rows;
+                  for (let i = 0; i < rows.length; i += 2) {
+                    pairedCards.push(rows.slice(i, i + 2));
+                  }
+                  return pairedCards.map((pair, cardIdx) => (
+                    <div key={cardIdx} className="ai-comp-mobile-card">
+                      {pair.map((row, rowIdx) => (
+                        <React.Fragment key={rowIdx}>
+                          {rowIdx > 0 && <div className="ai-comp-part-divider" />}
+                          <div className="ai-comp-part">
+                            <div className="ai-comp-card-header">
+                              <h4 className="ai-comp-card-title">{row.feature}</h4>
+                            </div>
 
-                    <div className="ai-comp-rows-list">
-                      {/* Webteam Row */}
-                      <div className="ai-comp-row webteam-row">
-                        <div className="webteam-content-left">
-                          <div className="brand-badge-group">
-                            <img src="/hexagon-logo.svg" alt="Webteam Agency" className="brand-icon" />
-                            <span className="brand-title">Webteam Agency</span>
+                            <div className="ai-comp-rows-list">
+                              {/* Webteam Row */}
+                              <div className="ai-comp-row webteam-row">
+                                <div className="webteam-content-left">
+                                  <div className="brand-badge-group">
+                                    <img src="/hexagon-logo.svg" alt="Webteam Agency" className="brand-icon" />
+                                    <span className="brand-title">Webteam Agency</span>
+                                  </div>
+                                  <p className="row-value-text">{row.webteam}</p>
+                                </div>
+                                <div className="webteam-content-right">
+                                  <span className="winner-pill-icon" aria-label="Unggul">
+                                    <i className="ri-check-line" />
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Lovable Row */}
+                              <div className="ai-comp-row competitor-row">
+                                <div className="ai-comp-row-header">
+                                  <img src="/Lovable logo v2.png" alt="Lovable" className="competitor-logo-img lovable" />
+                                </div>
+                                <p className="row-value-text">{row.lovable}</p>
+                              </div>
+
+                              {/* Emergent Row */}
+                              <div className="ai-comp-row competitor-row">
+                                <div className="ai-comp-row-header">
+                                  <img src="/Emergent logo v2.png" alt="Emergent" className="competitor-logo-img emergent" />
+                                </div>
+                                <p className="row-value-text">{row.emergent}</p>
+                              </div>
+                            </div>
                           </div>
-                          <p className="row-value-text">{row.webteam}</p>
-                        </div>
-                        <div className="webteam-content-right">
-                          <span className="winner-pill-icon" aria-label="Unggul">
-                            <i className="ri-checkbox-circle-fill" />
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Lovable Row */}
-                      <div className="ai-comp-row competitor-row">
-                        <div className="ai-comp-row-header">
-                          <img src="/Lovable logo v2.png" alt="Lovable" className="competitor-logo-img lovable" />
-                        </div>
-                        <p className="row-value-text">{row.lovable}</p>
-                      </div>
-
-                      {/* Emergent Row */}
-                      <div className="ai-comp-row competitor-row">
-                        <div className="ai-comp-row-header">
-                          <img src="/Emergent logo v2.png" alt="Emergent" className="competitor-logo-img emergent" />
-                        </div>
-                        <p className="row-value-text">{row.emergent}</p>
-                      </div>
+                        </React.Fragment>
+                      ))}
                     </div>
-                  </div>
-                ))}
+                  ));
+                })()}
               </div>
               <div className="mobile-carousel-swipe-hint">
                 <i className="ri-swipe-line" />

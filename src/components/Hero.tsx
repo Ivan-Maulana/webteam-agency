@@ -1,9 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GlobeCdn } from './GlobeCdn';
 import { FreeFontConfigState } from './ShapeGridControl';
 import { useLanguage } from '../context/LanguageContext';
 import { Features } from './Features';
-import { CompareSlider } from './CompareSlider';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroProps {
   onOpenConsultModal: () => void;
@@ -13,7 +16,10 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) => {
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [isFade, setIsFade] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const mobileSectionRef = useRef<HTMLElement>(null);
+  const mobileWordsRef = useRef<HTMLParagraphElement>(null);
 
   const reviews = t.hero.reviews;
 
@@ -29,6 +35,37 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
     return () => clearInterval(timer);
   }, [reviews.length]);
 
+  useEffect(() => {
+    if (!mobileSectionRef.current || !mobileWordsRef.current) return;
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.matchMedia({
+        '(max-width: 768px)': function () {
+          const words = mobileWordsRef.current?.querySelectorAll('.mobile-reveal-word');
+          if (!words || words.length === 0) return;
+
+          gsap.set(words, { opacity: 0.15 });
+
+          gsap.timeline({
+            scrollTrigger: {
+              trigger: mobileWordsRef.current,
+              start: 'top 85%',
+              end: 'bottom 35%',
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+            },
+          }).to(words, {
+            opacity: 1,
+            stagger: 0.1,
+            ease: 'none',
+          });
+        },
+      });
+    }, mobileSectionRef);
+
+    return () => ctx.revert();
+  }, [t.hero.subtitle]);
+
   const handleDotClick = (index: number) => {
     if (index === currentReviewIndex) return;
     setIsFade(true);
@@ -39,6 +76,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
   };
 
   const activeReview = reviews[currentReviewIndex] || reviews[0];
+  const subtitleWords = t.hero.subtitle.split(' ');
 
   return (
     <>
@@ -69,7 +107,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
               </span>
             </h1>
 
-            <p className="hero-subtitle">
+            <p className="hero-subtitle desktop-only-subtitle">
               {t.hero.subtitle}
             </p>
 
@@ -87,8 +125,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
         </div>
       </section>
 
-      {/* SECTION: VISUAL COMPARISON SLIDER */}
-      <CompareSlider />
+      {/* SECTION 1A-MOBILE: Standalone Subtitle Section (Mobile Only, Above Why Our Service) */}
+      <section className="hero-subtitle-mobile-section" id="mobile-hero-plan" ref={mobileSectionRef}>
+        <div className="container">
+          <p className="hero-subtitle-mobile-text" ref={mobileWordsRef}>
+            {subtitleWords.map((word, idx) => (
+              <span key={idx} className="mobile-reveal-word">
+                {word}{' '}
+              </span>
+            ))}
+          </p>
+        </div>
+      </section>
 
       {/* SECTION: WHY OUR SERVICE IS SUPERIOR (KEUNGGULAN) */}
       <Features />
@@ -102,6 +150,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
               <div className="bento-globe-container">
                 <GlobeCdn className="bento-globe-inner" />
               </div>
+              <img
+                src="/Globe.png"
+                alt="Global Network CDN"
+                className="bento-globe-mobile-img"
+              />
               <div className="bento-image-overlay">
                 <span className="badge-pill-light">
                   <i className="ri-global-line"></i> {t.hero.bentoCdnBadge}
@@ -115,9 +168,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
 
             {/* Card 2: Stats Metric 1 */}
             <div className="bento-card bento-stat">
-              <div className="stat-icon-wrapper">
-                <i className="ri-hand-coin-line"></i>
-              </div>
               <div className="stat-value">
                 <span className="counter" data-target="0">
                   {t.hero.stat1Value}
@@ -133,9 +183,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
 
             {/* Card 3: Stats Metric 2 */}
             <div className="bento-card bento-stat">
-              <div className="stat-icon-wrapper accent">
-                <i className="ri-rocket-2-line"></i>
-              </div>
               <div className="stat-value">
                 <span className="counter-float" data-target="100">
                   {t.hero.stat2Value}

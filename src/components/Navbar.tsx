@@ -61,56 +61,56 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultModal }) => {
 
   return (
     <>
-      <header className={`site-header ${isScrolled ? 'scrolled' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
-        {/* Top Mini Navbar (#09090B) */}
-        <div className="top-navbar">
-          <div className="container top-navbar-container">
-            {/* Left Side: Running Promotion Banner (Seamless Wide Gap Marquee) */}
-            <div className="top-navbar-promo-wrapper">
-              <div className="top-navbar-promo-track seamless-loop">
-                {[1, 2, 3, 4].map((key) => (
-                  <div key={key} className="promo-item wide-gap">
-                    <span className="promo-text">{t.navbar.promoText}</span>
-                    <span className="promo-coupon-group">
-                      <span className="promo-coupon-label">{t.navbar.couponLabel}</span>
-                      <button
-                        type="button"
-                        className={`promo-coupon-code ${copied ? 'copied' : ''}`}
-                        onClick={handleCopyCoupon}
-                        title={copied ? t.navbar.copiedText : 'Klik untuk menyalin kode'}
-                      >
-                        <span className="code-text">{t.navbar.couponCode}</span>
-                        <i className={copied ? 'ri-check-line' : 'ri-file-copy-line'}></i>
-                        {copied && <span className="copied-tooltip">{t.navbar.copiedText}</span>}
-                      </button>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Side: Standard Language Text Selector */}
-            <div className="top-navbar-right">
-              <span className="top-nav-text">{t.navbar.languageLabel}</span>
-              <button
-                type="button"
-                className={`top-nav-lang-text ${language === 'ID' ? 'active' : ''}`}
-                onClick={() => setLanguage('ID')}
-              >
-                ID
-              </button>
-              <span className="top-nav-divider">|</span>
-              <button
-                type="button"
-                className={`top-nav-lang-text ${language === 'EN' ? 'active' : ''}`}
-                onClick={() => setLanguage('EN')}
-              >
-                EN
-              </button>
+      {/* Top Mini Navbar (#09090B) - Non-sticky */}
+      <div className="top-navbar">
+        <div className="container top-navbar-container">
+          {/* Left Side: Running Promotion Banner (Seamless Wide Gap Marquee) */}
+          <div className="top-navbar-promo-wrapper">
+            <div className="top-navbar-promo-track seamless-loop">
+              {[1, 2, 3, 4].map((key) => (
+                <div key={key} className="promo-item wide-gap">
+                  <span className="promo-text">{t.navbar.promoText}</span>
+                  <span className="promo-coupon-group">
+                    <span className="promo-coupon-label">{t.navbar.couponLabel}</span>
+                    <button
+                      type="button"
+                      className={`promo-coupon-code ${copied ? 'copied' : ''}`}
+                      onClick={handleCopyCoupon}
+                      title={copied ? t.navbar.copiedText : 'Klik untuk menyalin kode'}
+                    >
+                      <span className="code-text">{t.navbar.couponCode}</span>
+                      <i className={copied ? 'ri-check-line' : 'ri-file-copy-line'}></i>
+                      {copied && <span className="copied-tooltip">{t.navbar.copiedText}</span>}
+                    </button>
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
 
+          {/* Right Side: Standard Language Text Selector */}
+          <div className="top-navbar-right">
+            <span className="top-nav-text">{t.navbar.languageLabel}</span>
+            <button
+              type="button"
+              className={`top-nav-lang-text ${language === 'ID' ? 'active' : ''}`}
+              onClick={() => setLanguage('ID')}
+            >
+              ID
+            </button>
+            <span className="top-nav-divider">|</span>
+            <button
+              type="button"
+              className={`top-nav-lang-text ${language === 'EN' ? 'active' : ''}`}
+              onClick={() => setLanguage('EN')}
+            >
+              EN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <header className={`site-header ${isScrolled ? 'scrolled' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
         {/* Main Navigation Header */}
         <div className="container header-container">
           <a href="#beranda" className="brand-logo" onClick={handleNavClick}>

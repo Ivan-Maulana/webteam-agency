@@ -41,6 +41,16 @@ export const Footer: React.FC = () => {
                 <i className="ri-linkedin-fill"></i>
               </a>
             </div>
+
+            {/* Compact Nav Links for Mobile */}
+            <div className="footer-mobile-nav">
+              {t.footer.navLinks.map((link, idx) => (
+                <React.Fragment key={idx}>
+                  {idx > 0 && <span className="mobile-nav-dot">•</span>}
+                  <a href={link.href}>{link.label}</a>
+                </React.Fragment>
+              ))}
+            </div>
           </div>
 
           <div className="footer-links-grid">

@@ -30,15 +30,13 @@ export const FAQ: React.FC = () => {
               >
                 <div className="faq-question">
                   <h3>{item.question}</h3>
-                  <span className="faq-icon">
+                  <span className="faq-icon" aria-label={isOpen ? 'Tutup' : 'Buka'}>
                     <i className={isOpen ? 'ri-subtract-line' : 'ri-add-line'}></i>
                   </span>
                 </div>
-                {isOpen && (
-                  <div className="faq-answer">
-                    <p>{item.answer}</p>
-                  </div>
-                )}
+                <div className="faq-answer">
+                  <p>{item.answer}</p>
+                </div>
               </div>
             );
           })}
