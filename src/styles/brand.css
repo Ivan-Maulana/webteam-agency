@@ -441,6 +441,7 @@
    OUR CLIENTS SECTION (Single Noble Game Logo Display - Dark Theme #09090B)
    ========================================================================== */
 .our-clients-section {
+    display: none;
     padding: 60px 0 20px;
     background-color: #09090B;
     position: relative;
@@ -521,6 +522,7 @@
 
 @media (max-width: 768px) {
     .our-clients-section {
+        display: block !important;
         padding: 50px 0 20px;
         background-color: #09090B;
     }

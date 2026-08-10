@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    AI BUILDER COMPARISON SECTION (Webteam vs Lovable & Emergent)
    ========================================================================== */
 
@@ -886,8 +886,27 @@
     margin-top: 28px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     align-items: flex-start;
+    min-height: 72px;
+}
+
+.hero-partners-label,
+.partner-logos-list {
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.partner-logos-list.fade-out,
+.hero-partners-label.fade-out {
+    opacity: 0;
+    transform: translateY(4px);
+}
+
+.partner-logos-list.fade-in,
+.hero-partners-label.fade-in {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .hero-partners-label {
@@ -896,6 +915,9 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--text-muted);
+    min-height: 20px;
+    line-height: 1.4;
+    display: block;
 }
 
 .partner-logos-list {
@@ -906,6 +928,7 @@
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    height: 40px;
     padding-bottom: 4px;
 }
 
@@ -944,6 +967,10 @@
 }
 
 .partner-logo-img.laravel-logo {
+    height: 28px;
+}
+
+.partner-logo-img.nodejs-logo {
     height: 28px;
 }
 

@@ -16,6 +16,8 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) => {
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [isFade, setIsFade] = useState(false);
+  const [activeLogoSet, setActiveLogoSet] = useState(0);
+  const [isLogoFade, setIsLogoFade] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' && (window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent))
   );
@@ -37,6 +39,38 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
 
     return () => clearInterval(timer);
   }, [reviews.length]);
+
+  useEffect(() => {
+    const logoTimer = setInterval(() => {
+      setIsLogoFade(true);
+      setTimeout(() => {
+        setActiveLogoSet((prev) => (prev === 0 ? 1 : 0));
+        setIsLogoFade(false);
+      }, 300);
+    }, 3800);
+
+    return () => clearInterval(logoTimer);
+  }, []);
+
+  const logoSets = [
+    {
+      label: t.hero.partnerLabel || (language === 'ID' ? 'Teknologi & Engine AI Utama Kami:' : 'Powered by Industry-Leading AI:'),
+      logos: [
+        { src: '/Claude_Logo_2023.webp', alt: 'Claude AI Logo', className: 'partner-logo-img claude-logo', title: 'Claude AI' },
+        { src: '/moonshot-ai-logo-black.webp', alt: 'Moonshot AI Logo', className: 'partner-logo-img moonshot-logo', title: 'Moonshot AI' },
+        { src: '/grok-logo-png_seeklogo-613403.png', alt: 'Grok Logo', className: 'partner-logo-img grok-logo', title: 'Grok AI' },
+      ],
+    },
+    {
+      label: language === 'ID' ? 'Infrastruktur & Engine Utama:' : 'Core Infrastructure & Engines:',
+      logos: [
+        { src: '/aws-logo.webp', alt: 'AWS Logo', className: 'partner-logo-img aws-logo', title: 'Amazon Web Services (AWS)' },
+        { src: '/chatgpt-logo.webp', alt: 'ChatGPT OpenAI Logo', className: 'partner-logo-img chatgpt-logo', title: 'ChatGPT / OpenAI' },
+        { src: '/laravel-logo.webp', alt: 'Laravel Framework Logo', className: 'partner-logo-img laravel-logo', title: 'Laravel Framework' },
+        { src: '/nodejs-logo.webp', alt: 'Node.js Logo', className: 'partner-logo-img nodejs-logo', title: 'Node.js Engine' },
+      ],
+    },
+  ];
 
   useEffect(() => {
     if (!mobileSectionRef.current || !mobileWordsRef.current) return;
@@ -114,13 +148,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
               {t.hero.subtitle}
             </p>
 
-            {/* Tech Stack & Partner Logos Strip */}
+            {/* Tech Stack & Partner Logos Strip with Auto Switching */}
             <div className="hero-partners-strip">
-              {t.hero.partnerLabel && <span className="hero-partners-label">{t.hero.partnerLabel}</span>}
-              <div className="partner-logos-list">
-                <img src="/Claude_Logo_2023.webp" alt="Claude AI Logo" className="partner-logo-img claude-logo" title="Claude AI" decoding="async" />
-                <img src="/moonshot-ai-logo-black.webp" alt="Moonshot AI Logo" className="partner-logo-img moonshot-logo" title="Moonshot AI" decoding="async" />
-                <img src="/grok-logo-png_seeklogo-613403.png" alt="Grok Logo" className="partner-logo-img grok-logo" title="Grok AI" decoding="async" />
+              <span className={`hero-partners-label ${isLogoFade ? 'fade-out' : 'fade-in'}`}>
+                {logoSets[activeLogoSet].label}
+              </span>
+              <div className={`partner-logos-list ${isLogoFade ? 'fade-out' : 'fade-in'}`}>
+                {logoSets[activeLogoSet].logos.map((logo, idx) => (
+                  <img
+                    key={idx}
+                    src={logo.src}
+                    alt={logo.alt}
+                    className={logo.className}
+                    title={logo.title}
+                    decoding="async"
+                  />
+                ))}
               </div>
             </div>
 

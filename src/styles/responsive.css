@@ -98,6 +98,19 @@
         justify-content: flex-start;
     }
 
+    .hero-partners-strip {
+        min-height: 68px;
+        margin-top: 20px;
+    }
+    .hero-partners-label {
+        font-size: 0.72rem;
+        min-height: 18px;
+    }
+    .partner-logos-list {
+        height: 36px;
+        gap: 18px;
+    }
+
     .nav-links {
         position: absolute;
         top: 100%;
