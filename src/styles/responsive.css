@@ -76,7 +76,8 @@
         justify-content: flex-start;
         align-items: flex-start;
         padding-top: 0;
-        padding-bottom: 0;
+        padding-bottom: 24px;
+        margin-bottom: 70px;
         box-sizing: border-box;
         overflow: visible;
     }
@@ -90,7 +91,7 @@
     }
 
     .hero-header {
-        margin-top: 135px !important;
+        margin-top: 90px !important;
         margin-bottom: 0 !important;
         display: flex;
         flex-direction: column;
