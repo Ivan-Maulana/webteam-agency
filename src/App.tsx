@@ -24,6 +24,9 @@ import {
   CardSwapConfigState
 } from './components/ShapeGridControl';
 
+import { PersonalWork } from './components/PersonalWork';
+import { ProjectPreviewModal } from './components/ProjectPreviewModal';
+
 const ConsultModal = lazy(() => import('./components/ConsultModal').then(m => ({ default: m.ConsultModal })));
 import { TawkToChat } from './components/TawkToChat';
 
@@ -69,6 +72,23 @@ const INITIAL_CARD_SWAP_CONFIG: CardSwapConfigState = {
 
 export const App: React.FC = () => {
   const [isConsultModalOpen, setIsConsultModalOpen] = useState(false);
+  const [previewModalState, setPreviewModalState] = useState<{
+    isOpen: boolean;
+    title: string;
+    demoUrl: string;
+  }>({
+    isOpen: false,
+    title: '',
+    demoUrl: '',
+  });
+
+  const handleOpenProjectPreview = (title: string, demoUrl: string) => {
+    setPreviewModalState({
+      isOpen: true,
+      title,
+      demoUrl,
+    });
+  };
 
   // Background Grid Config State
   const [gridConfig, setGridConfig] = useState<GridConfigState>(() => {
@@ -302,7 +322,7 @@ export const App: React.FC = () => {
       <Navbar onOpenConsultModal={() => setIsConsultModalOpen(true)} />
 
       {/* Main Sections */}
-      <main id="beranda">
+      <main id="beranda" className="main-content-flow">
         <Hero
           onOpenConsultModal={() => setIsConsultModalOpen(true)}
           fontConfig={fontConfig}
@@ -310,6 +330,7 @@ export const App: React.FC = () => {
         <ProcessTimeline onOpenConsultModal={() => setIsConsultModalOpen(true)} />
         <PricingTable onOpenConsultModal={() => setIsConsultModalOpen(true)} />
         <CardSwapSection config={cardSwapConfig} />
+        <PersonalWork onOpenPreview={handleOpenProjectPreview} />
         <BrandCollaboration />
         <FAQ />
         <CTA />
@@ -322,6 +343,14 @@ export const App: React.FC = () => {
       <Suspense fallback={null}>
         {/* Modal Consultation Form */}
         <ConsultModal isOpen={isConsultModalOpen} onClose={() => setIsConsultModalOpen(false)} />
+
+        {/* Live Preview Modal for Personal Work Projects */}
+        <ProjectPreviewModal
+          isOpen={previewModalState.isOpen}
+          onClose={() => setPreviewModalState((prev) => ({ ...prev, isOpen: false }))}
+          title={previewModalState.title}
+          demoUrl={previewModalState.demoUrl}
+        />
 
         {/* Tawk.to Live Chat Widget Resmi */}
         <TawkToChat />

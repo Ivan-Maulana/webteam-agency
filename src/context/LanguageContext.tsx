@@ -148,6 +148,25 @@ export interface Translations {
       demoUrl: string;
     }>;
   };
+  personalWork: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    openDemo: string;
+    viewCode?: string;
+    items: Array<{
+      id: number;
+      title: string;
+      subtitle: string;
+      category: string;
+      tags: string[];
+      description: string;
+      image: string;
+      demoUrl: string;
+      githubUrl?: string;
+      planBadge?: string;
+    }>;
+  };
   faq: {
     title: string;
     subtitle: string;
@@ -431,6 +450,39 @@ const translationsData: Record<Language, Translations> = {
           tags: ['Basic Plan'],
           image: '/Client/NobleGame.png',
           demoUrl: 'https://noblegamebox.com',
+        },
+      ],
+    },
+    personalWork: {
+      badge: 'Hasil Kerja Personal & Eksplorasi Web',
+      title: 'Personal Work',
+      subtitle: 'Kumpulan eksperimen, landing page, dan proyek buatan tangan berbasis HTML, CSS, & JavaScript.',
+      openDemo: 'Live Demo',
+      viewCode: 'Source Code',
+      items: [
+        {
+          id: 1,
+          title: 'Hotel Website 1',
+          subtitle: 'Luxury Resort & Oasis Hotel',
+          category: 'Hotel & Resort',
+          tags: ['Plus Plan', 'Luxury Resort', 'Booking System'],
+          description: 'Desain web hotel & resort mewah dengan fitur kamar suite, oasis pool, sistem reservasi, dan fasilitas eksklusif.',
+          image: '/projects/Hotel%20Website/assets/images/hero_oasis_pool.png',
+          demoUrl: '/projects/Hotel%20Website/index.html',
+          githubUrl: 'https://github.com',
+          planBadge: 'Plus Plan',
+        },
+        {
+          id: 2,
+          title: 'Hotel Website 2',
+          subtitle: 'Oceanfront Suites & Spa Hotel',
+          category: 'Hotel & Resort',
+          tags: ['Plus Plan', 'Oceanfront Suite', 'Spa & Wellness'],
+          description: 'Halaman web hotel bintang lima bertema oceanfront suites dengan galeri interaktif, paket spa, dan pemesanan online.',
+          image: '/projects/Hotel%20Website%202/images/hero-1.png',
+          demoUrl: '/projects/Hotel%20Website%202/index.html',
+          githubUrl: 'https://github.com',
+          planBadge: 'Plus Plan',
         },
       ],
     },
@@ -920,9 +972,9 @@ const translationsData: Record<Language, Translations> = {
       ],
     },
     cardSwap: {
-      title: 'Portfolio & Best Work Showcase',
-      subtitle: 'Official project created by Webteam Agency for our client, Noble Game.',
-      previewLabel: 'Live Website Preview',
+      title: 'Portfolio Showcase & Webteam Best Work',
+      subtitle: 'Best work crafted by Webteam Agency for our official client, Noble Game.',
+      previewLabel: 'Preview Live Link',
       openDemo: 'Open Website',
       showcaseItems: [
         {
@@ -933,6 +985,39 @@ const translationsData: Record<Language, Translations> = {
           tags: ['Basic Plan'],
           image: '/Client/NobleGame.png',
           demoUrl: 'https://noblegamebox.com',
+        },
+      ],
+    },
+    personalWork: {
+      badge: 'Personal Showcase & Web Experiments',
+      title: 'Personal Work',
+      subtitle: 'A collection of custom web experiments, landing pages, and projects crafted with HTML, CSS, & JavaScript.',
+      openDemo: 'Live Demo',
+      viewCode: 'Source Code',
+      items: [
+        {
+          id: 1,
+          title: 'Hotel Website 1',
+          subtitle: 'Luxury Resort & Oasis Hotel',
+          category: 'Hotel & Resort',
+          tags: ['Plus Plan', 'Luxury Resort', 'Booking System'],
+          description: 'Luxury hotel & resort website design featuring suite rooms, oasis pool showcase, reservation system, and exclusive amenities.',
+          image: '/projects/Hotel%20Website/assets/images/hero_oasis_pool.png',
+          demoUrl: '/projects/Hotel%20Website/index.html',
+          githubUrl: 'https://github.com',
+          planBadge: 'Plus Plan',
+        },
+        {
+          id: 2,
+          title: 'Hotel Website 2',
+          subtitle: 'Oceanfront Suites & Spa Hotel',
+          category: 'Hotel & Resort',
+          tags: ['Plus Plan', 'Oceanfront Suite', 'Spa & Wellness'],
+          description: 'Five-star hotel website design featuring oceanfront suites, interactive galleries, spa packages, and online booking.',
+          image: '/projects/Hotel%20Website%202/images/hero-1.png',
+          demoUrl: '/projects/Hotel%20Website%202/index.html',
+          githubUrl: 'https://github.com',
+          planBadge: 'Plus Plan',
         },
       ],
     },

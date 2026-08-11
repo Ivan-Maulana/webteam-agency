@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Kahala Hotel & Resort | Luxury Oceanfront Hotel in Honolulu, Hawaii</title>
+  <meta name="description"
+    content="The Kahala Hotel & Resort is Honolulu's premier luxury oceanfront resort on Oahu, offering exquisite suites, dolphin lagoon, fine dining at Hoku's, and serene spa experiences.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/hero-bg.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- White Webteam Top Navigation Bar -->
+  <div class="webteam-top-navbar" style="background:#ffffff; border-bottom:1px solid #e2e8f0; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:99999; box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+    <a href="/" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none;">
+      <img src="/hexagon-logo.svg" alt="Webteam Logo" style="width:22px; height:22px; aspect-ratio:1/1; object-fit:contain; flex-shrink:0; display:block;" />
+      <span style="font-size:1.1rem; font-weight:800; color:#0f172a; font-family:system-ui, -apple-system, sans-serif;">Webteam.</span>
+    </a>
+    <a href="/" style="display:inline-flex; align-items:center; gap:6px; background:#0f172a; color:#ffffff; text-decoration:none; padding:8px 16px; border-radius:20px; font-size:0.82rem; font-weight:700; font-family:system-ui, -apple-system, sans-serif; white-space:nowrap; flex-shrink:0;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Kembali ke Webteam</span>
+    </a>
+  </div>
+
+  <!-- ====================================================================
+       MAIN NAVIGATION HEADER (2-TIER LUXURY KAHALA NAVBAR)
+       ==================================================================== -->
+  <header class="main-header" id="mainHeader">
+    <!-- Top Tier Header Row -->
+    <div class="header-top-tier">
+      <div class="container header-top-container">
+        <!-- Left Side: Language & Leaders Club -->
+        <div class="header-top-left">
+          <div class="lang-dropdown">
+            <button class="lang-btn"><i class="fa-solid fa-globe"></i> ENG <i
+                class="fa-solid fa-caret-down"></i></button>
+          </div>
+          <a href="#story" class="leaders-link">Leaders Club</a>
+        </div>
+
+        <!-- Center: Iconic Kahala Logo & Crest -->
+        <a href="#" class="brand-logo-center">
+          <img src="images/Logo.png" alt="The Kahala Logo Emblem" class="logo-emblem-img">
+          <div class="logo-brand-name">THE KAHALA</div>
+          <div class="logo-brand-sub">HOTEL &amp; RESORT</div>
+        </a>
+
+        <!-- Right Side: Phone & BOOK NOW CTA -->
+        <div class="header-top-right">
+          <a href="tel:+18663184579" class="header-phone-link"><i class="fa-solid fa-phone"></i> +1 (866) 318-4579</a>
+          <a href="#booking" class="btn-book-now trigger-booking-modal">BOOK NOW</a>
+          <button class="burger-menu-btn mobile-toggle" aria-label="Toggle Navigation Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tier Navigation Menu -->
+    <nav class="header-bottom-tier">
+      <div class="container nav-bottom-container">
+        <ul class="main-nav-list">
+          <li class="main-nav-item"><a href="#story" class="main-nav-link">RESORT <i
+                class="fa-solid fa-caret-down nav-caret"></i></a></li>
+          <li class="main-nav-item"><a href="#offers" class="main-nav-link">OFFERS</a></li>
+          <li class="main-nav-item"><a href="#rooms" class="main-nav-link">ROOMS &amp; SUITES <i
+                class="fa-solid fa-caret-down nav-caret"></i></a></li>
+          <li class="main-nav-item"><a href="#dining" class="main-nav-link">DINING <i
+                class="fa-solid fa-caret-down nav-caret"></i></a></li>
+          <li class="main-nav-item"><a href="#experiences" class="main-nav-link">EXPERIENCES <i
+                class="fa-solid fa-caret-down nav-caret"></i></a></li>
+          <li class="main-nav-item"><a href="#experiences" class="main-nav-link">SPA &amp; FITNESS <i
+                class="fa-solid fa-caret-down nav-caret"></i></a></li>
+          <li class="main-nav-item"><a href="#offers" class="main-nav-link">WEDDINGS</a></li>
+          <li class="main-nav-item"><a href="#history" class="main-nav-link">MEETINGS &amp; EVENTS</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer">
+    <div class="drawer-header">
+      <div class="logo">
+        <span class="logo-main" style="color: #fff;">The Kahala</span>
+        <span class="logo-sub">Honolulu, Hawaii</span>
+      </div>
+      <button class="drawer-close" aria-label="Close Menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-menu">
+      <a href="#story" class="drawer-link">Resort</a>
+      <a href="#offers" class="drawer-link">Offers</a>
+      <a href="#rooms" class="drawer-link">Rooms &amp; Suites</a>
+      <a href="#dining" class="drawer-link">Dining</a>
+      <a href="#experiences" class="drawer-link">Experiences</a>
+      <a href="#experiences" class="drawer-link">Spa &amp; Fitness</a>
+      <a href="#offers" class="drawer-link">Weddings</a>
+      <a href="#history" class="drawer-link">Meetings &amp; Events</a>
+    </div>
+    <div>
+      <a href="#booking" class="btn-book-now trigger-booking-modal"
+        style="display: block; text-align: center; width: 100%;">BOOK NOW</a>
+    </div>
+  </div>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <main>
+    <!-- ====================================================================
+         3. HERO SECTION & FLOATING BOOKING WIDGET
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <div class="hero-slider">
+        <!-- Slide 1 -->
+        <div class="hero-slide active">
+          <img src="images/hero-1.png" alt="The Kahala Oceanfront Aerial Sunset View" class="hero-bg">
+        </div>
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <img src="images/hero-2.png" alt="Kahala Oceanfront Suite Balcony View" class="hero-bg">
+        </div>
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <img src="images/hero-3.png" alt="Kahala Resort Lagoon & Beach at Sunrise" class="hero-bg">
+        </div>
+        <!-- Slide 4 -->
+        <div class="hero-slide">
+          <img src="images/hero-bg.png" alt="The Kahala Hotel Aerial Panorama" class="hero-bg">
+        </div>
+      </div>
+
+      <div class="hero-overlay"></div>
+    </section>
+
+    <!-- ====================================================================
+         PRESIDENTIAL QUOTE BANNER SECTION
+         ==================================================================== -->
+    <section class="quote-banner-section" id="quote">
+      <div class="container">
+        <div class="quote-banner-box">
+          <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+          <blockquote class="quote-banner-text">
+            "The Kahala has quietly hosted every US President from Lyndon B. Johnson to Barack Obama, along with global
+            royalty and Hollywood legends."
+          </blockquote>
+          <div class="quote-accent-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. OUR STORY & WELCOME SECTION
+         ==================================================================== -->
+    <section class="story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-images">
+          <img src="images/kahala-spa.png" alt="Kahala Luxury Spa & Grounds" class="story-img-main">
+          <img src="images/suite-ocean.png" alt="Kahala Ocean Suite Balcony View" class="story-img-sub">
+        </div>
+
+        <div class="story-content">
+          <h2 class="section-title">Where Royalty, Presidents & Celebrities Unwind</h2>
+          <p class="story-paragraph">Tucked away in the ultra-exclusive residential neighborhood of Kahala—just minutes
+            from Waikiki yet worlds apart in serenity—The Kahala Hotel & Resort is Oahu's premier haven of luxury and
+            quiet distinction.</p>
+          <p class="story-paragraph">From our signature orchids cascading down crystal chandeliers to our private 26,000
+            sq ft dolphin lagoon, every detail reflects the warmth of authentic Hawaiian 'Aloha' paired with world-class
+            Forbes Four-Star service.</p>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-number" data-target="338">0</div>
+              <div class="stat-label">Luxury Rooms</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="800">0</div>
+              <div class="stat-label">Ft Ocean Beach</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="5">0</div>
+              <div class="stat-label">Star Dining</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. ACCOMMODATIONS / ROOMS & SUITES SECTION
+         ==================================================================== -->
+    <section class="rooms-section" id="rooms">
+      <div class="container">
+        <div class="rooms-header">
+          <div class="section-tag">Unrivaled Sanctuaries</div>
+          <h2 class="section-title">Rooms & Presidential Suites</h2>
+          <p class="section-desc">Each guest room and suite blends classic Hawaiian elegance with spacious residential
+            comfort, private lanais, and breathtaking vistas of the Pacific Ocean or Diamond Head crater.</p>
+        </div>
+
+        <!-- Grid of Cards -->
+        <div class="rooms-grid">
+          <!-- Room Card 1 -->
+          <div class="room-card" data-category="ocean">
+            <div class="room-card-img-wrapper">
+              <img src="images/suite-ocean.png" alt="Ocean Front Lanai Suite" class="room-card-img">
+            </div>
+            <div class="room-card-body">
+              <h3 class="room-title">Ocean Front Suite with Lanai</h3>
+              <div class="room-features">
+                <span class="room-feature-item"><i class="fa-solid fa-vector-square"></i> 1,100 sq ft</span>
+                <span class="room-feature-item"><i class="fa-solid fa-bed"></i> 1 King Bed</span>
+                <span class="room-feature-item"><i class="fa-solid fa-water"></i> Pacific Ocean View</span>
+              </div>
+              <p class="room-desc">Features a expansive private lanai balcony overlooking the azure Hawaiian waters,
+                separate luxury living parlor, and deep soaking tub.</p>
+              <div class="room-card-footer">
+                <div>
+                  <div class="room-price-tag">From</div>
+                  <div class="room-price-val">$895 <span style="font-size: 0.9rem; font-weight: 300;">/ night</span>
+                  </div>
+                </div>
+                <button class="btn btn-outline trigger-booking-modal">Explore Suite</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room Card 2 -->
+          <div class="room-card" data-category="diamond">
+            <div class="room-card-img-wrapper">
+              <img src="images/hero-bg.png" alt="Diamond Head View Room" class="room-card-img">
+            </div>
+            <div class="room-card-body">
+              <h3 class="room-title">Diamond Head Scenic Lanai</h3>
+              <div class="room-features">
+                <span class="room-feature-item"><i class="fa-solid fa-vector-square"></i> 630 sq ft</span>
+                <span class="room-feature-item"><i class="fa-solid fa-bed"></i> 1 King or 2 Queen</span>
+                <span class="room-feature-item"><i class="fa-solid fa-mountain"></i> Mountain View</span>
+              </div>
+              <p class="room-desc">Wake up to majestic views of Oahu's world-famous Diamond Head crater and lush
+                tropical golf fairways from your cozy floor-to-ceiling glass balcony.</p>
+              <div class="room-card-footer">
+                <div>
+                  <div class="room-price-tag">From</div>
+                  <div class="room-price-val">$675 <span style="font-size: 0.9rem; font-weight: 300;">/ night</span>
+                  </div>
+                </div>
+                <button class="btn btn-outline trigger-booking-modal">Explore Room</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room Card 3 -->
+          <div class="room-card" data-category="lagoon">
+            <div class="room-card-img-wrapper">
+              <img src="images/dolphin-lagoon.png" alt="Beachfront Lagoon Suite" class="room-card-img">
+            </div>
+            <div class="room-card-body">
+              <h3 class="room-title">Beachfront Lagoon Tower Room</h3>
+              <div class="room-features">
+                <span class="room-feature-item"><i class="fa-solid fa-vector-square"></i> 550 sq ft</span>
+                <span class="room-feature-item"><i class="fa-solid fa-bed"></i> 1 King Bed</span>
+                <span class="room-feature-item"><i class="fa-solid fa-fish"></i> Dolphin Lagoon</span>
+              </div>
+              <p class="room-desc">Direct views of our private saltwater lagoon with playful Atlantic Bottlenose
+                dolphins. Steps away from the white sandy beach.</p>
+              <div class="room-card-footer">
+                <div>
+                  <div class="room-price-tag">From</div>
+                  <div class="room-price-val">$750 <span style="font-size: 0.9rem; font-weight: 300;">/ night</span>
+                  </div>
+                </div>
+                <button class="btn btn-outline trigger-booking-modal">Explore Room</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CULINARY EXCELLENCE / DINING SECTION
+         ==================================================================== -->
+    <!-- ====================================================================
+         6. CULINARY EXCELLENCE & SPA SHOWCASE / DINING & SPA SECTION
+         ==================================================================== -->
+
+
+    <!-- ====================================================================
+         7. SIGNATURE EXPERIENCES (DOLPHIN LAGOON & SPA)
+         ==================================================================== -->
+    <section class="experiences-section" id="experiences">
+      <div class="container">
+        <!-- Experience Block 1: Dolphin Lagoon -->
+        <div class="exp-block" style="margin-bottom: 0;">
+          <div class="exp-img-wrapper">
+            <img src="images/dolphin-lagoon.png" alt="Dolphin Quest Lagoon" class="exp-img">
+          </div>
+          <div class="exp-content exp-card-box">
+            <h2 class="section-title">Dolphin Quest Private Lagoon</h2>
+            <p class="story-paragraph">The Kahala is the only resort in Honolulu featuring a private 26,000 sq ft
+              natural saltwater lagoon home to a family of Atlantic Bottlenose dolphins.</p>
+            <div class="exp-features-list">
+              <div class="exp-feature-item">
+                <i class="fa-solid fa-circle-check exp-icon"></i>
+                <span>Touch, feed, and swim alongside gentle dolphins led by expert marine educators.</span>
+              </div>
+              <div class="exp-feature-item">
+                <i class="fa-solid fa-circle-check exp-icon"></i>
+                <span>Educational programs for children and adults committed to marine conservation.</span>
+              </div>
+              <div class="exp-feature-item">
+                <i class="fa-solid fa-circle-check exp-icon"></i>
+                <span>Private photo encounters and small-group interactive sessions.</span>
+              </div>
+            </div>
+            <a href="#booking" class="btn btn-gold trigger-booking-modal">Book Dolphin Encounter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FULL-WIDTH DYNAMIC PARALLAX SPA & RESORT BANNER (LAYERED COVER STACK)
+         ==================================================================== -->
+    <section class="spa-parallax-section" id="spa">
+      <!-- Layered Overlapping Cover Stack Container -->
+      <div class="spa-stack-container">
+        <!-- Slide 1: Kahala Spa -->
+        <div class="spa-stack-slide active" data-index="0" style="z-index: 1;">
+          <div class="spa-bg-img" style="background-image: url('images/kahala-spa.png');"></div>
+          <div class="spa-parallax-overlay"></div>
+          <div class="container spa-parallax-container">
+            <div class="spa-parallax-content">
+              <h2 class="section-title">The Kahala Spa &amp; Treatment Suites</h2>
+              <p class="spa-parallax-desc">
+                Relax in your own private 550 sq ft luxury spa suite equipped with personal deep soaking tub, glass
+                shower,
+                and relaxation garden.
+              </p>
+              <div class="spa-cta-wrapper">
+                <a href="#booking" class="btn btn-gold trigger-booking-modal">Book Spa Treatment</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Dining -->
+        <div class="spa-stack-slide" data-index="1" style="z-index: 2;">
+          <div class="spa-bg-img" style="background-image: url('images/dining-hokus.png');"></div>
+          <div class="spa-parallax-overlay"></div>
+          <div class="container spa-parallax-container">
+            <div class="spa-parallax-content">
+              <h2 class="section-title">Oceanfront Dining at Hoku's</h2>
+              <p class="spa-parallax-desc">
+                Indulge in an innovative fusion of classic French culinary technique and fresh Hawaiian ingredients with
+                panoramic Pacific views.
+              </p>
+              <div class="spa-cta-wrapper">
+                <a href="#booking" class="btn btn-gold trigger-booking-modal">Reserve Table</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Dolphin Lagoon -->
+        <div class="spa-stack-slide" data-index="2" style="z-index: 3;">
+          <div class="spa-bg-img" style="background-image: url('images/dolphin-lagoon.png');"></div>
+          <div class="spa-parallax-overlay"></div>
+          <div class="container spa-parallax-container">
+            <div class="spa-parallax-content">
+              <h2 class="section-title">Dolphin Quest Saltwater Lagoon</h2>
+              <p class="spa-parallax-desc">
+                Touch, feed, and swim alongside gentle Atlantic Bottlenose dolphins in Oahu's only private 26,000 sq ft
+                ocean sanctuary.
+              </p>
+              <div class="spa-cta-wrapper">
+                <a href="#booking" class="btn btn-gold trigger-booking-modal">Book Dolphin Encounter</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Ocean Suite -->
+        <div class="spa-stack-slide" data-index="3" style="z-index: 4;">
+          <div class="spa-bg-img" style="background-image: url('images/suite-ocean.png');"></div>
+          <div class="spa-parallax-overlay"></div>
+          <div class="container spa-parallax-container">
+            <div class="spa-parallax-content">
+              <h2 class="section-title">Ocean Front Suites &amp; Private Lanais</h2>
+              <p class="spa-parallax-desc">
+                Experience unmitigated serenity with expansive private balconies, separate luxury parlors, and direct
+                beach access.
+              </p>
+              <div class="spa-cta-wrapper">
+                <a href="#booking" class="btn btn-gold trigger-booking-modal">Explore Ocean Suites</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ====================================================================
+         8. SPECIAL OFFERS & PACKAGES
+         ==================================================================== -->
+    <section class="offers-section" id="offers">
+      <div class="container">
+        <div class="offers-header">
+          <div class="section-tag">Exclusive Privileges</div>
+          <h2 class="section-title">Special Offers & Packages</h2>
+          <p class="section-desc">Elevate your Hawaiian getaway with curated packages featuring daily breakfast credits,
+            resort credits, and complimentary night stays.</p>
+        </div>
+
+        <div class="offers-grid">
+          <!-- Offer 1 -->
+          <div class="offer-card">
+            <div>
+              <span class="offer-ribbon">Kama'aina Rate</span>
+              <h3 class="offer-title">Hawaii Resident Special</h3>
+              <p class="offer-desc">Exclusive rate for Hawaii residents including waived resort fees, 50% off valet
+                parking, and late 2:00 PM check-out.</p>
+            </div>
+            <div>
+              <button class="btn btn-gold trigger-booking-modal" style="width: 100%;">Claim Privilege</button>
+            </div>
+          </div>
+
+          <!-- Offer 2 -->
+          <div class="offer-card">
+            <div>
+              <span class="offer-ribbon">Best Value</span>
+              <h3 class="offer-title">Fifth Night Free Escape</h3>
+              <p class="offer-desc">Stay 4 consecutive nights in any suite or ocean view room and enjoy your 5th night
+                with our compliments.</p>
+            </div>
+            <div>
+              <button class="btn btn-gold trigger-booking-modal" style="width: 100%;">Book Package</button>
+            </div>
+          </div>
+
+          <!-- Offer 3 -->
+          <div class="offer-card">
+            <div>
+              <span class="offer-ribbon">$200 Credit</span>
+              <h3 class="offer-title">Gourmet & Spa Retreat</h3>
+              <p class="offer-desc">Includes luxurious oceanfront accommodation plus $200 daily resort credit applicable
+                at Hoku's or The Kahala Spa.</p>
+            </div>
+            <div>
+              <button class="btn btn-gold trigger-booking-modal" style="width: 100%;">Book Package</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ====================================================================
+         10. RESORT LOCATION & NEWSLETTER
+         ==================================================================== -->
+    <section class="newsletter-section" id="location">
+      <div class="container">
+        <div class="newsletter-box">
+          <h2 class="section-title">Receive Exclusive Hawaiian Offers</h2>
+          <p class="section-desc">Subscribe to receive curated invitations, special rate codes, and seasonal news
+            directly from Oahu's premier resort.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address..." required>
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       11. FOOTER
+       ==================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-main">The Kahala</span>
+            <span class="logo-sub">Hotel & Resort</span>
+          </div>
+          <p class="footer-about">5000 Kahala Avenue, Honolulu, Hawaii 96816-5498 USA<br>T: +1 (808) 739-8888 | F: +1
+            (808) 739-8800</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Accommodations</h4>
+          <div class="footer-links">
+            <a href="#rooms" class="footer-link">Ocean Front Suites</a>
+            <a href="#rooms" class="footer-link">Diamond Head Views</a>
+            <a href="#rooms" class="footer-link">Lagoon Tower Rooms</a>
+            <a href="#rooms" class="footer-link">Imperial Presidential Suite</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Dining & Spa</h4>
+          <div class="footer-links">
+            <a href="#dining" class="footer-link">Hoku's Fine Dining</a>
+            <a href="#dining" class="footer-link">Plumeria Beach House</a>
+            <a href="#dining" class="footer-link">Arancino at The Kahala</a>
+            <a href="#experiences" class="footer-link">The Kahala Spa</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">The Resort</h4>
+          <div class="footer-links">
+            <a href="#experiences" class="footer-link">Dolphin Quest Lagoon</a>
+            <a href="#history" class="footer-link">Wall of Fame</a>
+            <a href="#offers" class="footer-link">Kama'aina Special</a>
+            <a href="#story" class="footer-link">Our Heritage</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 The Kahala Hotel & Resort. All rights reserved. Member of Leading Hotels of the World.</div>
+        <div>
+          <a href="#" style="margin-right: 16px;">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       12. INTERACTIVE RESERVATION MODAL
+       ==================================================================== -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-container">
+      <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="section-tag">Luxury Reservation</div>
+      <h2 style="font-size: 2rem; margin-bottom: 12px; color: #303134;">Reserve Your Kahala Experience</h2>
+      <p style="color: var(--text-muted); margin-bottom: 24px;">Complete your check-in details below for direct booking
+        privileges including resort credits.</p>
+
+      <form id="modalBookingForm" style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <label style="font-size: 0.8rem; font-weight: 700; color: #303134;">Check-In Date</label>
+            <input type="date" class="newsletter-input" style="width: 100%; margin-top: 4px;" required>
+          </div>
+          <div>
+            <label style="font-size: 0.8rem; font-weight: 700; color: #303134;">Check-Out Date</label>
+            <input type="date" class="newsletter-input" style="width: 100%; margin-top: 4px;" required>
+          </div>
+        </div>
+        <div>
+          <label style="font-size: 0.8rem; font-weight: 700; color: #303134;">Suite / Room Category</label>
+          <select class="newsletter-input" style="width: 100%; margin-top: 4px;">
+            <option>Ocean Front Suite with Lanai ($895/night)</option>
+            <option>Diamond Head Scenic Lanai ($675/night)</option>
+            <option>Beachfront Lagoon Tower Room ($750/night)</option>
+            <option>Imperial Presidential Suite ($3,500/night)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 0.8rem; font-weight: 700; color: #303134;">Full Name</label>
+          <input type="text" class="newsletter-input" style="width: 100%; margin-top: 4px;"
+            placeholder="e.g. John Smith" required>
+        </div>
+        <div>
+          <label style="font-size: 0.8rem; font-weight: 700; color: #303134;">Email Address</label>
+          <input type="email" class="newsletter-input" style="width: 100%; margin-top: 4px;"
+            placeholder="e.g. john@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-gold" style="margin-top: 12px; width: 100%;">Confirm & Reserve Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lenis Smooth Scroll Script -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- GSAP Core Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <!-- GSAP ScrollTrigger Plugin Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Local Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+
+</html>

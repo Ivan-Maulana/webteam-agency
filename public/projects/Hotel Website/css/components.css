@@ -1,0 +1,684 @@
+/* ==========================================================================
+   THE MULIA HOTELS & RESORTS - COMPONENTS & SECTIONS
+   ========================================================================== */
+
+/* Brand Philosophy & Intro Section (Split Layout with Solid White Background & No Border) */
+.brand-intro-section {
+  background-color: #FFFFFF;
+  padding: 6.5rem 0;
+  border: none;
+}
+
+.brand-intro-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.brand-intro-left {
+  max-width: 320px;
+}
+
+.brand-intro-desc {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #6E7268;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.brand-intro-right {
+  position: relative;
+}
+
+.brand-intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+  font-weight: 300;
+  line-height: 1.32;
+  color: #D2AD67;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Word-by-Word Scroll Reveal Animation */
+.brand-intro-title .reveal-word {
+  display: inline-block;
+  opacity: 0.2;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out, color 0.3s ease;
+  will-change: opacity, transform;
+  margin-right: 0.22em;
+}
+
+.brand-intro-title .reveal-word.active {
+  color: #D2AD67;
+  text-shadow: 0 0 15px rgba(210, 173, 103, 0.18);
+}
+
+.brand-intro-desc .reveal-word-desc {
+  display: inline-block;
+  opacity: 0.25;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+  will-change: opacity, transform;
+  margin-right: 0.25em;
+}
+
+@media (max-width: 992px) {
+  .brand-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .brand-intro-left {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   SUITES & ROOMS CAROUSEL SHOWCASE (MATCHING GAMBAR 1 LAYOUT)
+   ========================================================================== */
+.suites-rooms-section {
+  background-color: #FFFFFF; /* Pure white background */
+  padding: 5rem 0 5.5rem 0;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.suites-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.suites-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.08em;
+  color: #1F272F;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.suites-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.suites-carousel-track-container {
+  width: 100%;
+  overflow: visible;
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.suites-carousel-track-container:active {
+  cursor: grabbing;
+}
+
+.suites-carousel-track {
+  display: flex;
+  align-items: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  width: max-content;
+}
+
+.suites-slide-item {
+  flex: 0 0 60vw;
+  max-width: 860px;
+  min-width: 340px;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  cursor: pointer;
+}
+
+.suites-slide-item:not(.active-slide) {
+  opacity: 0.78;
+  transform: scale(0.96);
+}
+
+.suites-slide-item.active-slide {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.suites-card {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+  background-color: #111;
+}
+
+.suites-card .card-img-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.suites-card .card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.suites-slide-item.active-slide:hover .suites-card .card-img-wrap img {
+  transform: scale(1.04);
+}
+
+/* Expand Icon Button at Top Right Corner (matching Gambar 1) */
+.expand-card-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 34px;
+  height: 34px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.expand-card-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.expand-card-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}
+
+.suites-card .card-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(13, 17, 20, 0.82) 75%, rgba(13, 17, 20, 0.95) 100%);
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+
+/* Navigation Arrow Buttons */
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1F272F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+}
+
+.carousel-nav-btn:hover {
+  background: #FFFFFF;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  color: #D2AD67;
+}
+
+.carousel-nav-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.carousel-nav-btn.prev-btn {
+  left: 2rem;
+}
+
+.carousel-nav-btn.next-btn {
+  right: 2rem;
+}
+
+/* Pagination Dots */
+.suites-carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.dot-btn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(31, 39, 47, 0.25);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.dot-btn.active {
+  background: #1F272F;
+  width: 28px;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .suites-slide-item {
+    flex: 0 0 88vw;
+    padding: 0 0.5rem;
+  }
+  .carousel-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .carousel-nav-btn.prev-btn {
+    left: 0.5rem;
+  }
+  .carousel-nav-btn.next-btn {
+    right: 0.5rem;
+  }
+  .suites-card .card-body {
+    padding: 1.5rem;
+  }
+}
+
+.cards-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.property-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.property-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.card-img-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.25rem;
+  background: linear-gradient(180deg, rgba(13, 17, 9, 0) 10%, rgba(13, 17, 9, 0.82) 55%, rgba(13, 17, 9, 0.95) 100%);
+  z-index: 2;
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-primary);
+  margin-bottom: 0.35rem;
+}
+
+.card-title {
+  font-size: 1.75rem;
+  color: #FFFFFF;
+  margin-bottom: 1.25rem;
+  line-height: 1.25;
+}
+
+/* Plain text description underneath the card box */
+.property-external-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Animated Arrow CTA Button */
+.cta-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  transition: color var(--transition-fast);
+}
+
+.cta-explore-link:hover {
+  color: var(--color-gold-primary);
+}
+
+.cta-arrow-icon {
+  width: 32px;
+  height: 10px;
+  transition: transform var(--transition-fast);
+}
+
+.cta-explore-link:hover .cta-arrow-icon {
+  transform: translateX(6px);
+}
+
+/* Meetings & Weddings Asymmetric Layout */
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.asymmetric-grid.reverse {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+
+/* Fine Dining Carousel / Showcase */
+.dining-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.dining-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  box-shadow: var(--shadow-sm);
+}
+
+.dining-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.dining-card:hover img {
+  transform: scale(1.08);
+}
+
+.dining-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(13, 17, 9, 0.9) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.75rem;
+  color: var(--color-text-light);
+}
+
+.dining-cuisine {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-primary);
+  margin-bottom: 0.25rem;
+}
+
+.dining-name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-text-light);
+}
+
+/* Newsletter Banner (Exclusive Mulia Updates with Ocean Waves Background) */
+.newsletter-banner {
+  position: relative;
+  width: 100%;
+  padding: 6rem 0;
+  overflow: hidden;
+  color: #FFFFFF;
+  background-color: #0A0D0E;
+}
+
+.newsletter-bg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.newsletter-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.newsletter-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 14, 18, 0.65) 0%, rgba(10, 14, 18, 0.45) 50%, rgba(10, 14, 18, 0.75) 100%);
+  z-index: 2;
+}
+
+.newsletter-content {
+  position: relative;
+  z-index: 3;
+}
+
+.newsletter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.newsletter-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: -0.01em;
+}
+
+.newsletter-signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 480px;
+  margin-left: auto;
+}
+
+.input-underline-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-underline {
+  width: 100%;
+  padding: 0.6rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.input-underline::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 300;
+}
+
+.input-underline:focus {
+  border-bottom-color: #FFFFFF;
+}
+
+.form-btn-wrap {
+  margin-top: 0.5rem;
+}
+
+.btn-pill-submit {
+  display: inline-block;
+  padding: 0.55rem 2rem;
+  background-color: #FFFFFF;
+  color: #111111;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-pill-submit:hover {
+  background-color: var(--color-gold-primary);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .newsletter-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .newsletter-signup-form {
+    margin-left: 0;
+  }
+}
+
+/* Footer Component */
+.site-footer {
+  background-color: #FFFFFF;
+  color: var(--color-text-dark);
+  padding: 5rem 0 2rem 0;
+  border-top: 1px solid var(--color-border-dark);
+}
+
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 3.5rem;
+  margin-bottom: 4rem;
+}
+
+.footer-brand p {
+  color: var(--color-text-muted);
+  margin-top: 1rem;
+  max-width: 320px;
+  font-size: 0.9rem;
+}
+
+.footer-col-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-primary);
+  margin-bottom: 1.25rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-gold-primary);
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.input-email {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-dark-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-dark);
+  outline: none;
+}
+
+.input-email:focus {
+  border-color: var(--color-gold-primary);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--color-border-dark);
+  padding-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}

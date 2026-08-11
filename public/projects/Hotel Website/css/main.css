@@ -1,0 +1,147 @@
+/* ==========================================================================
+   THE MULIA HOTELS & RESORTS - MAIN CORE STYLES & RESET
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+/* Curtain Reveal Wrapper (Content moving over Sticky Hero) */
+.main-content-wrapper {
+  position: relative;
+  z-index: 2;
+  background-color: var(--color-bg-light);
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-text-dark);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+}
+
+p {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Containers & Padding */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--page-padding-desktop);
+  padding-right: var(--page-padding-desktop);
+}
+
+.section-padding {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+/* Utility Classes */
+.text-gradient {
+  background: linear-gradient(135deg, #151C0E 0%, #C5A059 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold {
+  color: var(--color-gold-primary);
+}
+
+.bg-dark-section {
+  background-color: #FFFFFF;
+  color: var(--color-text-dark);
+}
+
+.bg-dark-section h2, 
+.bg-dark-section h3 {
+  color: var(--color-text-dark);
+}
+
+.bg-dark-section p {
+  color: var(--color-text-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Divider Lines */
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border-dark);
+}
+
+.divider-gold {
+  width: 80px;
+  height: 2px;
+  background: var(--color-gold-gradient);
+  margin: var(--space-md) auto;
+}

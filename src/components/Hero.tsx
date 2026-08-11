@@ -61,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
       label: language === 'ID' ? 'Infrastruktur & Engine Utama:' : 'Core Infrastructure & Engines:',
       logos: [
         { src: '/aws-logo.webp', alt: 'AWS Logo', className: 'partner-logo-img aws-logo', title: 'Amazon Web Services (AWS)' },
-        { src: '/nextjs-logo.webp', alt: 'Next.js Logo', className: 'partner-logo-img nextjs-logo', title: 'Next.js Framework' },
+        { src: '/ChatGPT Image Aug 9, 2026, 10_09_44 AM.png', alt: 'Next.js Logo', className: 'partner-logo-img nextjs-logo', title: 'Next.js Framework' },
         { src: '/laravel-logo.webp', alt: 'Laravel Framework Logo', className: 'partner-logo-img laravel-logo', title: 'Laravel Framework' },
         { src: '/nodejs-logo.webp', alt: 'Node.js Logo', className: 'partner-logo-img nodejs-logo', title: 'Node.js Engine' },
       ],

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Award-Winning Mulia Hotels & Resorts | Book Direct & Enjoy Exclusive Rates</title>
+  <meta name="description"
+    content="Book directly on our website for exclusive rates and special offers on luxury stays in Bali and Jakarta. Experience five-star luxury at The Mulia, Mulia Resort & Villas, and Hotel Mulia Senayan." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Modular CSS Stylesheets -->
+  <link rel="stylesheet" href="css/lenis.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/booking.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- White Webteam Top Navigation Bar -->
+  <div class="webteam-top-navbar" style="background:#ffffff; border-bottom:1px solid #e2e8f0; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:99999; box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+    <a href="/" style="display:inline-flex; align-items:center; gap:10px; text-decoration:none;">
+      <img src="/hexagon-logo.svg" alt="Webteam Logo" style="width:22px; height:22px; aspect-ratio:1/1; object-fit:contain; flex-shrink:0; display:block;" />
+      <span style="font-size:1.1rem; font-weight:800; color:#0f172a; font-family:system-ui, -apple-system, sans-serif;">Webteam.</span>
+    </a>
+    <a href="/" style="display:inline-flex; align-items:center; gap:6px; background:#0f172a; color:#ffffff; text-decoration:none; padding:8px 16px; border-radius:20px; font-size:0.82rem; font-weight:700; font-family:system-ui, -apple-system, sans-serif; white-space:nowrap; flex-shrink:0;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Kembali ke Webteam</span>
+    </a>
+  </div>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" aria-label="The Mulia Hotels & Resorts Home">
+        <div>
+          <span class="logo-text">Mulia</span>
+          <span class="logo-sub">Hotels &amp; Resorts</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation Actions -->
+      <div class="nav-actions">
+
+        <!-- Multi-Language Selector -->
+        <div class="lang-selector-wrap">
+          <button class="lang-btn" aria-label="Select Language">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            <span id="current-lang">English</span>
+          </button>
+          <div class="lang-dropdown">
+            <a href="#" class="lang-item active" data-lang="en">English</a>
+            <a href="#" class="lang-item" data-lang="id">Bahasa Indonesia</a>
+            <a href="#" class="lang-item" data-lang="ja">日本語</a>
+            <a href="#" class="lang-item" data-lang="zh">简体中文</a>
+          </div>
+        </div>
+
+        <!-- Mega Menu Drawer Trigger (Paling Kanan) -->
+        <button class="menu-toggle-btn" id="menu-toggle" aria-label="Open Navigation Menu">
+          <span>MENU</span>
+          <div class="hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       FULL-SCREEN MEGA MENU OVERLAY DRAWER
+       ========================================================================== -->
+  <div class="mega-menu-overlay" id="mega-menu" aria-hidden="true">
+    <div class="mega-menu-header">
+      <div class="brand-logo">
+        <span class="logo-text">Mulia</span>
+      </div>
+      <button class="close-menu-btn" id="close-menu" aria-label="Close Menu">
+        <span>CLOSE</span> &times;
+      </button>
+    </div>
+
+    <div class="mega-menu-content">
+      <div class="menu-dest-group">
+        <div class="menu-column-title">Destinations</div>
+
+        <!-- Bali Destination -->
+        <div class="dest-menu-item" data-dest="bali">
+          <h3 class="dest-menu-title">Bali</h3>
+          <div class="menu-sublinks">
+            <a href="#property-section" class="menu-sublink" data-i18n="baliHotels">Hotels</a>
+            <a href="#events-section" class="menu-sublink" data-i18n="baliWeddings">Weddings</a>
+            <a href="#events-section" class="menu-sublink" data-i18n="baliMeetings">Meetings</a>
+            <a href="#dining-section" class="menu-sublink" data-i18n="baliDining">Dining</a>
+            <a href="#booking-modal" class="menu-sublink trigger-booking-modal" data-i18n="baliOffers">Offers</a>
+          </div>
+        </div>
+
+        <!-- Jakarta Destination -->
+        <div class="dest-menu-item" data-dest="jakarta">
+          <h3 class="dest-menu-title">Jakarta</h3>
+          <div class="menu-sublinks">
+            <a href="#property-section" class="menu-sublink">Hotels</a>
+            <a href="#events-section" class="menu-sublink">Weddings</a>
+            <a href="#events-section" class="menu-sublink">Meetings</a>
+            <a href="#dining-section" class="menu-sublink">Dining</a>
+            <a href="#booking-modal" class="menu-sublink trigger-booking-modal">Offers</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="menu-column-title">Privilege &amp; Experiences</div>
+        <div class="mega-menu-privilege-links">
+          <a href="#" class="gold-link">Mulia Privilege Rewards</a>
+          <a href="#">Mulia Gift Cards</a>
+          <a href="#">Mulia Wellness &amp; Spa</a>
+          <a href="#">Editorial Blog</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero-section" id="hero-section">
+    <!-- Visual Background -->
+    <div class="hero-bg-wrap">
+      <img src="./assets/images/hero_oasis_pool.png" alt="The Mulia Oasis Infinity Pool Bali" class="hero-bg-img" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <!-- Hero Content Body -->
+    <div class="container hero-content">
+      <h1 class="hero-title" data-i18n="heroTitle">
+        Celebrate the Finest Moments in Life with Mulia
+      </h1>
+
+      <!-- Destination Tab Switcher Footer -->
+      <div class="hero-footer-bar">
+        <div class="hero-dest-selector">
+
+          <!-- Bali Destination Tab -->
+          <div class="dest-tab active" id="tab-bali">
+            <div class="dest-tab-name">Bali</div>
+          </div>
+
+          <!-- Jakarta Destination Tab -->
+          <div class="dest-tab" id="tab-jakarta">
+            <div class="dest-tab-name">Jakarta</div>
+          </div>
+        </div>
+
+        <!-- Smooth Scroll Down Button -->
+        <button class="scroll-down-btn" id="scroll-down-btn" aria-label="Scroll Down">
+          <svg viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Wrapper for Curtain Reveal Overlay Effect -->
+  <main class="main-content-wrapper">
+
+    <!-- ==========================================================================
+       STICKY BOOKING SUBNAV BAR
+       ========================================================================== -->
+    <nav class="booking-subnav" id="booking-subnav">
+      <div class="container booking-bar-inner">
+        <div class="booking-field-group">
+
+          <!-- Property Selector -->
+          <div class="booking-field">
+            <span class="booking-label" data-i18n="property">Property</span>
+            <select class="booking-select" id="property-select">
+              <optgroup label="Nusa Dua, Bali">
+                <option value="the-mulia" selected>The Mulia (Bali)</option>
+                <option value="mulia-resort">Mulia Resort (Bali)</option>
+                <option value="mulia-villas">Mulia Villas (Bali)</option>
+              </optgroup>
+              <optgroup label="Senayan, Jakarta">
+                <option value="hotel-mulia">Hotel Mulia Senayan (Jakarta)</option>
+                <option value="the-suites">The Suites at Hotel Mulia (Jakarta)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="booking-field-divider"></div>
+
+          <!-- Dates Range Input -->
+          <div class="booking-field">
+            <span class="booking-label" data-i18n="dates">Dates</span>
+            <input type="text" class="booking-input-text" id="date-range-input" value="Choose dates" readonly />
+          </div>
+
+          <div class="booking-field-divider"></div>
+
+          <!-- Guest Selector -->
+          <div class="booking-field guest-picker-wrap" id="guest-picker">
+            <span class="booking-label" data-i18n="guests">Guests</span>
+            <div class="guest-display-btn">
+              <span id="guest-display-text">2 Adults, 0 Children</span>
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <!-- Guest Dropdown Counter Modal -->
+            <div class="guest-dropdown-modal" id="guest-dropdown">
+              <div class="guest-counter-row">
+                <span class="counter-label">Adults</span>
+                <div class="counter-controls">
+                  <button type="button" class="btn-calc" id="minus-adult">-</button>
+                  <span class="counter-num" id="adult-count">2</span>
+                  <button type="button" class="btn-calc" id="plus-adult">+</button>
+                </div>
+              </div>
+              <div class="guest-counter-row">
+                <span class="counter-label">Children</span>
+                <div class="counter-controls">
+                  <button type="button" class="btn-calc" id="minus-child">-</button>
+                  <span class="counter-num" id="child-count">0</span>
+                  <button type="button" class="btn-calc" id="plus-child">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Actions: Search & Burger Menu Toggle -->
+        <div class="booking-bar-actions">
+          <button class="btn-submit-booking trigger-booking-modal" data-i18n="search">
+            CHECK AVAILABILITY
+          </button>
+
+          <button class="menu-toggle-btn booking-menu-toggle" id="booking-menu-toggle"
+            aria-label="Open Navigation Menu">
+            <span>MENU</span>
+            <div class="hamburger-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==========================================================================
+       BRAND PHILOSOPHY & INTRO SECTION (SPLIT CREAM BANNER)
+       ========================================================================== -->
+    <section class="brand-intro-section" id="brand-intro-section">
+      <div class="container">
+        <div class="brand-intro-grid fade-in-on-scroll">
+          <!-- Left Column: Paragraph description block -->
+          <div class="brand-intro-left">
+            <p class="brand-intro-desc">
+              At Mulia Hotels, we celebrate life's finest moments with timeless luxury. Our exquisite accommodations and
+              world-class facilities ensure memorable experiences, embodying elegance, comfort, and refinement, making
+              every stay truly extraordinary.
+            </p>
+          </div>
+
+          <!-- Right Column: Big Gold Serif Statement -->
+          <div class="brand-intro-right">
+            <h2 class="brand-intro-title">
+              Mulia Hotels, since 1997, has set a new standard for refined luxury. From Jakarta to Bali, our properties,
+              including Hotel Mulia Senayan and Mulia Bali, invite guests to experience glamour luxury.
+            </h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       FEATURED DESTINATIONS SHOWCASE CARDS (BALI & JAKARTA)
+       ========================================================================== -->
+    <!-- ==========================================================================
+       SUITES & ROOMS CAROUSEL SHOWCASE (MATCHING GAMBAR 1 LAYOUT)
+       ========================================================================== -->
+    <section class="suites-rooms-section" id="property-section">
+      <div class="suites-header">
+        <h2 class="suites-title">SUITES &amp;<br />ROOMS</h2>
+      </div>
+
+      <div class="suites-carousel-wrapper">
+
+        <!-- Carousel Track Container -->
+        <div class="suites-carousel-track-container" id="suites-carousel-track-container">
+          <div class="suites-carousel-track" id="suites-carousel-track">
+
+            <!-- Slide 1: Mulia Bali Plunge Pool Suites -->
+            <div class="suites-slide-item">
+              <div class="suites-card">
+                <div class="card-img-wrap">
+                  <img src="./assets/images/suites_pool_carousel.png" alt="The Mulia Beachfront Suites & Plunge Pool Bali" loading="lazy" />
+                  <button class="expand-card-btn" aria-label="Expand image view">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <span class="card-tag">NUSA DUA, BALI</span>
+                  <h3 class="card-title">The Mulia, Mulia Resort &amp; Villas</h3>
+                  <a href="#" class="cta-explore-link trigger-booking-modal">
+                    <span>EXPLORE RESORT</span>
+                    <svg class="cta-arrow-icon" viewBox="0 0 32 8" fill="none">
+                      <path
+                        d="M31.3536 4.35355C31.5488 4.15829 31.5488 3.84171 31.3536 3.64645L28.1716 0.464466C27.9763 0.269204 27.6597 0.269204 27.4645 0.464466C27.2692 0.659728 27.2692 0.976311 27.4645 1.17157L30.2929 4L27.4645 6.82843C27.2692 7.02369 27.2692 7.34027 27.4645 7.53553C27.6597 7.7308 27.9763 7.7308 28.1716 7.53553L31.3536 4.35355ZM0 4.5H31V3.5H0V4.5Z"
+                        fill="currentColor" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Hotel Mulia Senayan Jakarta -->
+            <div class="suites-slide-item">
+              <div class="suites-card">
+                <div class="card-img-wrap">
+                  <img src="./assets/images/jakarta_hotel.png" alt="Hotel Mulia Senayan Jakarta" loading="lazy" />
+                  <button class="expand-card-btn" aria-label="Expand image view">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <span class="card-tag">SENAYAN, JAKARTA</span>
+                  <h3 class="card-title">Hotel Mulia Senayan &amp; The Suites</h3>
+                  <a href="#" class="cta-explore-link trigger-booking-modal">
+                    <span>EXPLORE HOTEL</span>
+                    <svg class="cta-arrow-icon" viewBox="0 0 32 8" fill="none">
+                      <path
+                        d="M31.3536 4.35355C31.5488 4.15829 31.5488 3.84171 31.3536 3.64645L28.1716 0.464466C27.9763 0.269204 27.6597 0.269204 27.4645 0.464466C27.2692 0.659728 27.2692 0.976311 27.4645 1.17157L30.2929 4L27.4645 6.82843C27.2692 7.02369 27.2692 7.34027 27.4645 7.53553C27.6597 7.7308 27.9763 7.7308 28.1716 7.53553L31.3536 4.35355ZM0 4.5H31V3.5H0V4.5Z"
+                        fill="currentColor" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Mulia Villas Ocean View -->
+            <div class="suites-slide-item">
+              <div class="suites-card">
+                <div class="card-img-wrap">
+                  <img src="./assets/images/villas_bali.png" alt="The Mulia Villas Ocean View" loading="lazy" />
+                  <button class="expand-card-btn" aria-label="Expand image view">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <span class="card-tag">NUSA DUA, BALI</span>
+                  <h3 class="card-title">Mulia Oceanfront Luxury Villas</h3>
+                  <a href="#" class="cta-explore-link trigger-booking-modal">
+                    <span>EXPLORE VILLAS</span>
+                    <svg class="cta-arrow-icon" viewBox="0 0 32 8" fill="none">
+                      <path
+                        d="M31.3536 4.35355C31.5488 4.15829 31.5488 3.84171 31.3536 3.64645L28.1716 0.464466C27.9763 0.269204 27.6597 0.269204 27.4645 0.464466C27.2692 0.659728 27.2692 0.976311 27.4645 1.17157L30.2929 4L27.4645 6.82843C27.2692 7.02369 27.2692 7.34027 27.4645 7.53553C27.6597 7.7308 27.9763 7.7308 28.1716 7.53553L31.3536 4.35355ZM0 4.5H31V3.5H0V4.5Z"
+                        fill="currentColor" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Oasis Pool Suites -->
+            <div class="suites-slide-item">
+              <div class="suites-card">
+                <div class="card-img-wrap">
+                  <img src="./assets/images/hero_oasis_pool.png" alt="The Mulia Oasis Pool Suite" loading="lazy" />
+                  <button class="expand-card-btn" aria-label="Expand image view">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="card-body">
+                  <span class="card-tag">NUSA DUA, BALI</span>
+                  <h3 class="card-title">The Oasis Infinity Pool Suites</h3>
+                  <a href="#" class="cta-explore-link trigger-booking-modal">
+                    <span>EXPLORE OASIS</span>
+                    <svg class="cta-arrow-icon" viewBox="0 0 32 8" fill="none">
+                      <path
+                        d="M31.3536 4.35355C31.5488 4.15829 31.5488 3.84171 31.3536 3.64645L28.1716 0.464466C27.9763 0.269204 27.6597 0.269204 27.4645 0.464466C27.2692 0.659728 27.2692 0.976311 27.4645 1.17157L30.2929 4L27.4645 6.82843C27.2692 7.02369 27.2692 7.34027 27.4645 7.53553C27.6597 7.7308 27.9763 7.7308 28.1716 7.53553L31.3536 4.35355ZM0 4.5H31V3.5H0V4.5Z"
+                        fill="currentColor" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Carousel Pagination Dots -->
+        <div class="suites-carousel-dots" id="suites-carousel-dots">
+          <button class="dot-btn active" data-index="0" aria-label="Go to slide 1"></button>
+          <button class="dot-btn" data-index="1" aria-label="Go to slide 2"></button>
+          <button class="dot-btn" data-index="2" aria-label="Go to slide 3"></button>
+          <button class="dot-btn" data-index="3" aria-label="Go to slide 4"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       MEETINGS & WEDDINGS SECTION
+       ========================================================================== -->
+    <section class="section-padding" id="events-section">
+      <div class="container">
+        <div style="margin-bottom: 3rem;">
+          <span class="card-tag">WEDDINGS &amp; EVENTS</span>
+          <h2>Plan Your Dream Celebration in Bali or Jakarta</h2>
+        </div>
+
+        <div class="asymmetric-grid fade-in-on-scroll">
+          <div style="border-radius: var(--radius-md); overflow: hidden; height: 100%;">
+            <img src="./assets/images/eternity_chapel.png" alt="Eternity Floating Glass Wedding Chapel Mulia Bali"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div style="display: flex; flex-direction: column; justify-content: center;">
+            <span class="card-tag">Eternity Chapel</span>
+            <h3 style="font-size: 2.2rem; margin-bottom: 1.25rem;">Say 'Yes' at Mulia Bali</h3>
+            <p style="font-size: 1rem; color: var(--color-text-muted); margin-bottom: 2rem;">
+              For those seeking pure elegance, The Mulia, Mulia Resort &amp; Villas offers glamorous wedding settings.
+              Choose from three chapels floating on azure lagoons, two ballrooms, and eight fine dining venues.
+            </p>
+            <a href="#" class="cta-explore-link trigger-booking-modal">
+              <span>PLAN YOUR WEDDING</span>
+              <svg class="cta-arrow-icon" viewBox="0 0 32 8" fill="none">
+                <path
+                  d="M31.3536 4.35355C31.5488 4.15829 31.5488 3.84171 31.3536 3.64645L28.1716 0.464466C27.9763 0.269204 27.6597 0.269204 27.4645 0.464466C27.2692 0.659728 27.2692 0.976311 27.4645 1.17157L30.2929 4L27.4645 6.82843C27.2692 7.02369 27.2692 7.34027 27.4645 7.53553C27.6597 7.7308 27.9763 7.7308 28.1716 7.53553L31.3536 4.35355ZM0 4.5H31V3.5H0V4.5Z"
+                  fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       FINE DINING & GASTRONOMY SHOWCASE
+       ========================================================================== -->
+    <section class="section-padding bg-dark-section" id="dining-section">
+      <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto;">
+          <span class="card-tag" style="color: var(--color-gold-primary);">GASTRONOMY</span>
+          <h2 style="color: var(--color-text-dark);" data-i18n="diningTitle">World-Class Gastronomy &amp; Dining</h2>
+          <p style="color: var(--color-text-muted);">Indulge in award-winning culinary journeys across international
+            signature restaurants.</p>
+        </div>
+
+        <div class="dining-grid">
+
+          <!-- Dining 1 -->
+          <div class="dining-card">
+            <img src="./assets/images/dining_soleil.png" alt="Soleil Beachfront Fine Dining Mulia Bali" />
+            <div class="dining-overlay">
+              <span class="dining-cuisine">MEDITERRANEAN &amp; PAN-ASIAN</span>
+              <h4 class="dining-name">Soleil Beachfront Dining</h4>
+            </div>
+          </div>
+
+          <!-- Dining 2 -->
+          <div class="dining-card">
+            <img src="./assets/images/hero_oasis_pool.png" alt="The Cafe International Dining" />
+            <div class="dining-overlay">
+              <span class="dining-cuisine">INTERNATIONAL BUFFET</span>
+              <h4 class="dining-name">The Cafe</h4>
+            </div>
+          </div>
+
+          <!-- Dining 3 -->
+          <div class="dining-card">
+            <img src="./assets/images/jakarta_hotel.png" alt="Edogin Japanese Fine Dining" />
+            <div class="dining-overlay">
+              <span class="dining-cuisine">JAPANESE CUISINE</span>
+              <h4 class="dining-name">Edogin</h4>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       NEWSLETTER BANNER (SIGN UP FOR EXCLUSIVE MULIA UPDATES)
+       ========================================================================== -->
+    <section class="newsletter-banner" id="newsletter-section">
+      <div class="newsletter-bg-wrap">
+        <img src="./assets/images/newsletter_waves_bg.png" alt="Mulia Ocean Waves" class="newsletter-bg-img" />
+        <div class="newsletter-overlay"></div>
+      </div>
+      <div class="container newsletter-content">
+        <div class="newsletter-grid">
+          <!-- Left Title -->
+          <div class="newsletter-left">
+            <h2 class="newsletter-heading">
+              Sign Up for<br />
+              Exclusive<br />
+              Mulia Updates
+            </h2>
+          </div>
+
+          <!-- Right Form -->
+          <div class="newsletter-right">
+            <form class="newsletter-signup-form"
+              onsubmit="event.preventDefault(); alert('Thank you for subscribing to Mulia updates!');">
+              <div class="input-underline-group">
+                <input type="text" class="input-underline" placeholder="First name" required />
+              </div>
+              <div class="input-underline-group">
+                <input type="text" class="input-underline" placeholder="Last name" required />
+              </div>
+              <div class="input-underline-group">
+                <input type="email" class="input-underline" placeholder="Email address" required />
+              </div>
+              <div class="form-btn-wrap">
+                <button type="submit" class="btn-pill-submit">SUBMIT</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       INTERACTIVE ROOM RESERVATION MODAL DRAWER
+       ========================================================================== -->
+    <div class="modal-backdrop" id="booking-modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span
+              style="font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-gold-primary);">Select
+              Suite / Villa</span>
+            <h3 id="modal-property-title">The Mulia (Nusa Dua, Bali)</h3>
+          </div>
+          <button class="btn-close-modal" id="close-modal-btn" aria-label="Close Modal">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <p style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--color-text-muted);">
+            Showing available luxury accommodations for your selected dates. Direct booking benefits include
+            complimentary
+            daily breakfast &amp; butler service.
+          </p>
+
+          <!-- Room 1 -->
+          <div class="room-option-item">
+            <img src="./assets/images/villas_bali.png" alt="Mulia Oceanfront Suite" class="room-thumb" />
+            <div class="room-details">
+              <h4 class="room-name">The Mulia Oceanfront Suite</h4>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">105 sqm • Ocean
+                View
+                • Private Jacuzzi • Dedicated Butler</div>
+              <div class="room-price">IDR 7,500,000 / night</div>
+            </div>
+            <button class="btn-cta-nav btn-reserve-room" data-room-name="The Mulia Oceanfront Suite">BOOK</button>
+          </div>
+
+          <!-- Room 2 -->
+          <div class="room-option-item">
+            <img src="./assets/images/hero_oasis_pool.png" alt="Royal One-Bedroom Villa" class="room-thumb" />
+            <div class="room-details">
+              <h4 class="room-name">Royal One-Bedroom Villa</h4>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">505 sqm • Private
+                Pool • Hydrotherapy Hydro Pool • 24/7 Butler</div>
+              <div class="room-price">IDR 12,800,000 / night</div>
+            </div>
+            <button class="btn-cta-nav btn-reserve-room" data-room-name="Royal One-Bedroom Villa">BOOK</button>
+          </div>
+
+          <!-- Room 3 -->
+          <div class="room-option-item">
+            <img src="./assets/images/jakarta_hotel.png" alt="Premier Suite Senayan" class="room-thumb" />
+            <div class="room-details">
+              <h4 class="room-name">Premier Suite Senayan</h4>
+              <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">85 sqm • City
+                Skyline View • Executive Club Lounge Access</div>
+              <div class="room-price">IDR 5,200,000 / night</div>
+            </div>
+            <button class="btn-cta-nav btn-reserve-room" data-room-name="Premier Suite Senayan">BOOK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+       SITE FOOTER
+       ========================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top-grid">
+
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <span class="logo-text">Mulia</span>
+            </div>
+            <p>
+              Mulia Hotels &amp; Resorts has redefined luxury hospitalities since 1997 across Bali and Jakarta.
+              Exceptional elegance, bespoke service, and unforgettable memories.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Bali Resorts</div>
+            <ul class="footer-links">
+              <li><a href="#">The Mulia</a></li>
+              <li><a href="#">Mulia Resort</a></li>
+              <li><a href="#">Mulia Villas</a></li>
+              <li><a href="#">Bali Weddings</a></li>
+              <li><a href="#">Mulia Spa</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Jakarta Hotel</div>
+            <ul class="footer-links">
+              <li><a href="#">Hotel Mulia Senayan</a></li>
+              <li><a href="#">The Suites at Hotel Mulia</a></li>
+              <li><a href="#">Jakarta Grand Ballroom</a></li>
+              <li><a href="#">Jakarta Dining</a></li>
+              <li><a href="#">Mulia Fitness &amp; Pool</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Newsletter</div>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted);">
+              Subscribe to receive exclusive offers and privileges from Mulia Hotels &amp; Resorts.
+            </p>
+            <form class="newsletter-form"
+              onsubmit="event.preventDefault(); alert('Thank you for subscribing to Mulia Privilege updates!');">
+              <input type="email" placeholder="Your Email Address" class="input-email" required />
+              <button type="submit" class="btn-cta-nav" style="padding: 0.75rem 1.25rem;">SUBMIT</button>
+            </form>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <div>&copy; 2026 The Mulia Hotels &amp; Resorts. All Rights Reserved.</div>
+          <div style="display: flex; gap: 1.5rem;">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms &amp; Conditions</a>
+            <a href="#">Cookie Preferences</a>
+            <a href="#">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/lenis.min.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

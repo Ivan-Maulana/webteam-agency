@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KICKS Store — Modern Sneaker Showcase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+    /* White Webteam Top Navigation Bar */
+    .webteam-top-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    .webteam-brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .webteam-logo-img {
+      width: 22px;
+      height: 22px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+    .webteam-brand-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .webteam-return-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .webteam-return-btn:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .top-bar {
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 48px;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+    .brand span {
+      color: #ef4444;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+    .product-image-box {
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 70%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+    }
+    .product-image-box img {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      border-radius: 16px;
+      filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));
+      transition: transform 0.4s ease;
+    }
+    .product-image-box:hover img {
+      transform: scale(1.05) rotate(-3deg);
+    }
+    .tag {
+      display: inline-block;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .product-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+    .description {
+      color: #94a3b8;
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+    .color-picker {
+      margin-bottom: 24px;
+    }
+    .color-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+      color: #cbd5e1;
+    }
+    .colors {
+      display: flex;
+      gap: 12px;
+    }
+    .color-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s;
+    }
+    .color-dot:hover {
+      transform: scale(1.15);
+    }
+    .color-dot.active {
+      border-color: #fff;
+    }
+    .color-red { background: #ef4444; }
+    .color-black { background: #1e293b; }
+    .color-blue { background: #3b82f6; }
+
+    .btn-buy {
+      width: 100%;
+      background: #ef4444;
+      color: #fff;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-buy:hover {
+      background: #dc2626;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- White Webteam Top Navigation Bar -->
+  <div class="webteam-top-navbar">
+    <a href="/" class="webteam-brand-link">
+      <img src="/hexagon-logo.svg" alt="Webteam Logo" class="webteam-logo-img" />
+      <span class="webteam-brand-name">Webteam.</span>
+    </a>
+    <a href="/" class="webteam-return-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Kembali ke Webteam</span>
+    </a>
+  </div>
+
+  <div class="top-bar">
+    <div class="brand">KICKS<span>STORE</span></div>
+  </div>
+
+  <div class="container">
+    <div class="product-grid">
+      <div class="product-image-box">
+        <img id="main-shoe" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&auto=format&fit=crop&q=80" alt="Air Jordan Retro" />
+      </div>
+
+      <div class="product-info">
+        <span class="tag">Edisi Terbatas</span>
+        <h1 class="product-title">Air Jordan High Pro 'Red Fusion'</h1>
+        <div class="price">Rp 2.499.000</div>
+        <p class="description">
+          Sepatu kustom edisi khusus dengan bantalan Air Cushion premium dan bahan kulit berkualitas tinggi. Dirancang khusus untuk kenyamanan maksimal dan penampilan stylish.
+        </p>
+
+        <div class="color-picker">
+          <span class="color-label">Pilihan Warna:</span>
+          <div class="colors">
+            <div class="color-dot color-red active" onclick="alert('Warna Red Fusion dipilih')"></div>
+            <div class="color-dot color-black" onclick="alert('Warna Obsidian Black dipilih')"></div>
+            <div class="color-dot color-blue" onclick="alert('Warna Royal Blue dipilih')"></div>
+          </div>
+        </div>
+
+        <button class="btn-buy" onclick="alert('Pesanan kustom sepatu berhasil dikirim!')">Beli Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 KICKS Store • Demonstrasi Proyek E-Commerce Sneaker Showcase Webteam Agency</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,547 @@
+/* ==========================================================================
+   PERSONAL WORK SECTION & PROJECT PREVIEW MODAL STYLES
+   ========================================================================== */
+
+/* Mobile Order (< 768px): Personal Work placed ABOVE FAQ */
+@media (max-width: 768px) {
+  .main-content-flow {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-collaboration-section { order: 10; }
+  .personal-work-section { order: 20; }         /* Mobile: Placed directly above FAQ */
+  .faq-section { order: 30; }
+  .cta-banner-section { order: 40; }
+}
+
+/* Personal Work Section Styles */
+.personal-work-section {
+  padding: 90px 0 60px;
+  background-color: #09090B;
+  position: relative;
+  z-index: 2;
+}
+
+.personal-work-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.personal-work-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 12px;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.personal-work-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.05rem;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+/* Navigation Slider Buttons */
+.personal-work-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.slider-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.slider-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Full-Width Horizontal Track Container & Scroll Snap */
+.personal-work-slider-wrapper {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  overflow: visible;
+  padding: 8px 0 20px 0;
+}
+
+.personal-work-slider-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px));
+  padding-right: max(24px, calc((100vw - 1200px) / 2 + 24px));
+  padding-top: 16px;
+  padding-bottom: 32px;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.personal-work-slider-track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Rectangular Card Styling - Image Only (Persegi Panjang Besar) */
+.personal-work-card {
+  flex: 0 0 520px;
+  height: 300px;
+  scroll-snap-align: start;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.personal-work-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+
+/* Media Thumbnail - Entire Rectangular Box */
+.personal-card-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.personal-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.personal-work-card:hover .personal-card-media img {
+  transform: scale(1.08);
+}
+
+/* Actions Wrapper Beside Title */
+.personal-card-hover-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* "Plus Plan" Badge (Placed next to Live Demo button) */
+.personal-card-plan-badge {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 8px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark Gradient Hover Overlay */
+.personal-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(9, 9, 11, 0.92) 0%,
+    rgba(9, 9, 11, 0.3) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  z-index: 2;
+}
+
+.personal-work-card:hover .personal-card-overlay {
+  opacity: 1;
+}
+
+.personal-card-hover-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transform: translateY(10px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.personal-work-card:hover .personal-card-hover-content {
+  transform: translateY(0);
+}
+
+.personal-card-hover-title {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.personal-card-hover-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Project Preview Modal - White Theme */
+.preview-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.preview-modal-container {
+  width: 95vw;
+  max-width: 1300px;
+  height: 90vh;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+}
+
+.preview-modal-header {
+  height: 60px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mockup-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.mockup-dots .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.mockup-dots .dot.red { background: #ef4444; }
+.mockup-dots .dot.yellow { background: #f59e0b; }
+.mockup-dots .dot.green { background: #10b981; }
+
+.preview-project-title {
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.preview-viewport-controls {
+  display: flex;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  gap: 4px;
+}
+
+.viewport-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.viewport-btn:hover {
+  color: #0f172a;
+}
+
+.viewport-btn.active {
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+}
+
+.preview-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.open-tab-btn {
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.open-tab-btn:hover {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.preview-close-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.preview-close-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+.preview-modal-body {
+  flex: 1;
+  background: #f8fafc;
+  overflow: hidden;
+  padding: 16px;
+  display: flex;
+}
+
+.preview-iframe-wrapper {
+  height: 100%;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(226, 232, 240, 0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Mobile Responsiveness (< 768px) */
+@media (max-width: 768px) {
+  .personal-work-section {
+    padding: 50px 0 35px;
+    overflow: hidden;
+  }
+
+  .personal-work-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .personal-work-title {
+    font-size: 1.7rem;
+    margin-top: 4px;
+    margin-bottom: 6px;
+  }
+
+  .personal-work-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .personal-work-controls {
+    align-self: flex-end;
+    margin-top: -8px;
+  }
+
+  .slider-nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+  }
+
+  .personal-work-slider-wrapper {
+    width: 100%;
+    position: relative;
+    left: auto;
+    right: auto;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 4px 0 16px 0;
+  }
+
+  .personal-work-slider-track {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 14px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .personal-work-card {
+    flex: 0 0 310px;
+    max-width: calc(100vw - 48px);
+    height: 195px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border-radius: 14px;
+  }
+
+  .personal-card-overlay {
+    opacity: 1;
+    background: linear-gradient(
+      to top,
+      rgba(9, 9, 11, 0.88) 0%,
+      rgba(9, 9, 11, 0.2) 60%,
+      transparent 100%
+    );
+    padding: 14px;
+  }
+
+  .personal-card-hover-content {
+    transform: translateY(0);
+    justify-content: flex-end;
+  }
+
+  .personal-card-hover-title {
+    display: none;
+  }
+
+  .personal-card-hover-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .personal-card-plan-badge {
+    padding: 7px 12px;
+    font-size: 0.76rem;
+  }
+
+  .personal-card-hover-btn {
+    padding: 7px 14px;
+    font-size: 0.78rem;
+  }
+
+  .preview-viewport-controls {
+    display: none;
+  }
+
+  /* Mobile In-App Preview Modal Styling */
+  .preview-modal-backdrop {
+    padding: 8px;
+  }
+
+  .preview-modal-container {
+    width: 100vw;
+    height: 96vh;
+    border-radius: 12px;
+  }
+
+  .preview-modal-header {
+    height: 54px;
+    padding: 0 12px;
+  }
+
+  .preview-project-title {
+    font-size: 0.85rem;
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .preview-header-left {
+    gap: 8px;
+  }
+
+  .open-tab-btn {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .preview-modal-body {
+    padding: 6px;
+  }
+
+  .preview-iframe-wrapper {
+    width: 100% !important;
+    border-radius: 8px;
+  }
+}

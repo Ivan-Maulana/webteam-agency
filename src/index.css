@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    WEBTEAM AGENCY - Main CSS Entry Point
    All styles are split into separate files in src/styles/ for maintainability.
    ========================================================================== */
@@ -47,6 +47,9 @@
 
 /* CardSwap Portfolio Showcase */
 @import './styles/card-swap.css';
+
+/* Personal Work Section & Preview Modal */
+@import './styles/personal-work.css';
 
 /* AI Comparison + Partner Logos + Tech Stack + Compare Slider */
 @import './styles/compare.css';
