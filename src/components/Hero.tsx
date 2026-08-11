@@ -42,12 +42,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
 
   useEffect(() => {
     const logoTimer = setInterval(() => {
-      setIsLogoFade(true);
-      setTimeout(() => {
-        setActiveLogoSet((prev) => (prev === 0 ? 1 : 0));
-        setIsLogoFade(false);
-      }, 300);
-    }, 3800);
+      setActiveLogoSet((prev) => (prev === 0 ? 1 : 0));
+    }, 4000);
 
     return () => clearInterval(logoTimer);
   }, []);
@@ -65,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
       label: language === 'ID' ? 'Infrastruktur & Engine Utama:' : 'Core Infrastructure & Engines:',
       logos: [
         { src: '/aws-logo.webp', alt: 'AWS Logo', className: 'partner-logo-img aws-logo', title: 'Amazon Web Services (AWS)' },
-        { src: '/chatgpt-logo.webp', alt: 'ChatGPT OpenAI Logo', className: 'partner-logo-img chatgpt-logo', title: 'ChatGPT / OpenAI' },
+        { src: '/nextjs-logo.webp', alt: 'Next.js Logo', className: 'partner-logo-img nextjs-logo', title: 'Next.js Framework' },
         { src: '/laravel-logo.webp', alt: 'Laravel Framework Logo', className: 'partner-logo-img laravel-logo', title: 'Laravel Framework' },
         { src: '/nodejs-logo.webp', alt: 'Node.js Logo', className: 'partner-logo-img nodejs-logo', title: 'Node.js Engine' },
       ],
@@ -148,23 +144,31 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, fontConfig }) =>
               {t.hero.subtitle}
             </p>
 
-            {/* Tech Stack & Partner Logos Strip with Auto Switching */}
+            {/* Tech Stack & Partner Logos Strip with Stacked Cross-Fade (Glitch-Free) */}
             <div className="hero-partners-strip">
-              <span className={`hero-partners-label ${isLogoFade ? 'fade-out' : 'fade-in'}`}>
-                {logoSets[activeLogoSet].label}
-              </span>
-              <div className={`partner-logos-list ${isLogoFade ? 'fade-out' : 'fade-in'}`}>
-                {logoSets[activeLogoSet].logos.map((logo, idx) => (
-                  <img
-                    key={idx}
-                    src={logo.src}
-                    alt={logo.alt}
-                    className={logo.className}
-                    title={logo.title}
-                    decoding="async"
-                  />
-                ))}
-              </div>
+              {logoSets.map((set, setIdx) => {
+                const isActive = setIdx === activeLogoSet;
+                return (
+                  <div
+                    key={setIdx}
+                    className={`partner-set-wrapper ${isActive ? 'active' : ''}`}
+                  >
+                    <span className="hero-partners-label">{set.label}</span>
+                    <div className="partner-logos-list">
+                      {set.logos.map((logo, idx) => (
+                        <img
+                          key={idx}
+                          src={logo.src}
+                          alt={logo.alt}
+                          className={logo.className}
+                          title={logo.title}
+                          decoding="async"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
           </div>
