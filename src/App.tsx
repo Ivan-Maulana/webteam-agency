@@ -330,7 +330,7 @@ export const App: React.FC = () => {
         <ProcessTimeline onOpenConsultModal={() => setIsConsultModalOpen(true)} />
         <PricingTable onOpenConsultModal={() => setIsConsultModalOpen(true)} />
         <CardSwapSection config={cardSwapConfig} />
-        <PersonalWork onOpenPreview={handleOpenProjectPreview} />
+        {/* <PersonalWork onOpenPreview={handleOpenProjectPreview} /> */}
         <BrandCollaboration />
         <FAQ />
         <CTA />
